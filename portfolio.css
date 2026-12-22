@@ -16,3 +16,5 @@
 @media(max-width:800px){.catalog-toolbar{flex-wrap:wrap;align-items:flex-start;gap:16px}
 .catalog-controls{width:100%;justify-content:space-between}}
 @media(max-width:500px){.catalog-controls{align-items:flex-end}}
+.app-card:has(.detail-link){cursor:pointer}
+.app-card:has(.detail-link):hover .detail-link{color:#4a6135}

@@ -25,3 +25,7 @@ async function refreshReleases(){let catalog;try{const response=await fetch('/as
 for(const card of document.querySelectorAll('[data-app="'+program.id+'"]')){const version=card.querySelector('[data-version]');if(version)version.textContent=release.tag_name;for(const link of card.querySelectorAll('[data-os]')){const os=link.dataset.os;const asset=release.assets.find(a=>!a.name.endsWith('.blockmap')&&!a.name.endsWith('.yml')&&(os==='windows'?/windows|setup.*\.exe|organizer_v.*\.zip/i.test(a.name):/macos|\.dmg$|padkey\.zip|neatline\.zip/i.test(a.name)));if(asset)link.href=asset.browser_download_url;}}}}));}
 refreshReleases();filter();
 })();
+// Clicking anywhere on a card (outside its own links and buttons) opens the card's "설명과 설치 안내" link.
+// Delegated on document so the cloned cards in the OS view work too. Cmd/Ctrl/middle click opens a new tab.
+function openCardLink(e){const card=e.target.closest('.app-card');if(!card||e.target.closest('a,button,input,select,label'))return;if(e.type==='click'&&e.button!==0)return;if(e.type==='auxclick'&&e.button!==1)return;const sel=window.getSelection&&window.getSelection();if(sel&&String(sel).trim()&&card.contains(sel.anchorNode))return;const link=card.querySelector('a.detail-link');if(!link)return;const newTab=e.type==='auxclick'||e.metaKey||e.ctrlKey||e.shiftKey||link.target==='_blank';if(newTab)window.open(link.href,'_blank','noopener');else window.location.href=link.href;}
+document.addEventListener('click',openCardLink);document.addEventListener('auxclick',openCardLink);
