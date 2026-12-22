@@ -71,7 +71,7 @@
 .en{margin-top:60px}
 @media(max-width:720px){.policy thead{display:none}.policy table,.policy tbody,.policy tr,.policy td{display:block;width:100%}.policy tr{padding:10px 0;border-bottom:1px solid var(--line)}.policy td{border:0;padding:3px 0}.policy td:first-child{white-space:normal}}
 /* SeedLog: phone screenshots */
-.phone-shot{display:block;width:100%;max-width:300px;margin-inline:auto;border-radius:22px;box-shadow:0 18px 44px #10301c1f}
+.phone-shot{display:block;width:100%;height:auto;max-width:300px;margin-inline:auto;border-radius:22px;box-shadow:0 18px 44px #10301c1f}
 .hero-visual .phone-shot{max-width:280px}
 .shot-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .shot-row img{width:100%;border-radius:18px;border:1px solid #dbe9de;box-shadow:0 10px 26px #10301c14}
@@ -79,3 +79,6 @@
 .store-badges .primary-action{gap:18px}
 .store-badges .soon{background:#e7ede8;color:#4f6a57;pointer-events:none}
 @media (max-width:760px){.shot-row{grid-template-columns:1fr 1fr}.shot-row img:last-child{display:none}}
+
+.hero-art{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+.shot-row img{height:auto}
