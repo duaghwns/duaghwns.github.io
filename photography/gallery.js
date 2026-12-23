@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const TOTAL = 39, POOL = 9, HALF = 4, HOLD = 4; // HOLD: 자동 재생에서 한 장을 보여 주는 시간(초)
   const PORTRAIT = new Set([3, 7, 8, 9, 12, 13, 14, 15, 16, 18, 21, 22, 24, 25, 26, 27, 29, 30, 33, 34, 36, 37, 38, 39]);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = document.documentElement.dataset.motion ? document.documentElement.dataset.motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mod = i => ((i % TOTAL) + TOTAL) % TOTAL, two = i => String(i + 1).padStart(2, '0');
   const frames = Array.from({ length: TOTAL }, (_, i) => ({ src: `/assets/portfolio/photography/frame-${two(i)}.webp`, ratio: PORTRAIT.has(i + 1) ? 1067 / 1600 : 1.5, full: '' }));
 
@@ -37,6 +37,7 @@
 
   const sharp = i => { // 자리를 잡으면 1920px 사진으로 바꿔 선명하게 보여 준다
     const f = frames[mod(i)], s = slideAt(i); if (!f.full || navigator.connection?.saveData || s.at !== i || s.img.src === f.full) return;
+    if (playing && s.w * devicePixelRatio <= (f.ratio > 1 ? 1200 : 1067)) return; // 휴대폰에서 자동으로 넘기는 동안은 기본 크기로도 충분해 데이터를 아낀다
     const im = new Image(); im.src = f.full; im.decode().then(() => { if (s.at === i) s.img.src = f.full; }).catch(() => {});
   };
 
@@ -146,8 +147,10 @@
 
   /* ---------- 자동 재생 ---------- */
   const ring = document.querySelector('#play .ring-now'), playButtons = [$('play'), $('lightbox-play')];
+  let resume = false; // 크게 보는 동안 멈췄다가 닫으면 이어서 넘긴다
   const setPlaying = on => {
-    playing = on; waited = 0; document.body.classList.toggle('playing', on);
+    playing = on; waited = 0; resume = false; if (!on) resting = false; // 멈추면 그 사진을 선명하게 바꾼다
+    document.body.classList.toggle('playing', on);
     for (const b of playButtons) { b.querySelector('.play-text').textContent = on ? '일시정지' : '재생'; b.setAttribute('aria-label', on ? '자동 넘기기 일시정지' : '자동 넘기기 재생'); }
     $('frame-caption').setAttribute('aria-live', on ? 'off' : 'polite'); wake();
   };
@@ -162,12 +165,13 @@
   let closing = false;
   function openPhoto() {
     pos = target; speed = 0; tilt.x = tilt.y = tilt.tx = tilt.ty = 0; draw(); view.replaceChildren(fullImage(target)); show(photoDialog);
+    if (playing) { setPlaying(false); resume = true; }
     if (!still) view.firstChild.animate([{ transform: lift() }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.85,.2,1)' });
   }
   async function closePhoto() {
     if (closing) return; closing = true; pos = target; speed = 0; draw(); photoDialog.classList.add('closing');
     if (!still && view.lastChild) await view.lastChild.animate([{ transform: 'none' }, { transform: lift() }], { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.catch(() => {});
-    photoDialog.classList.remove('closing'); photoDialog.close(); closing = false;
+    photoDialog.classList.remove('closing'); photoDialog.close(); closing = false; if (resume) setPlaying(true);
   }
   function swapPhoto(dir) {
     const old = view.lastChild, im = fullImage(target); view.append(im); label(target);
@@ -209,6 +213,6 @@
   document.addEventListener('dragstart', e => { if (e.target.closest?.(PHOTO_AREA)) e.preventDefault(); });
 
   $('year').textContent = new Date().getFullYear();
-  new ResizeObserver(measure).observe(stage); measure();
+  new ResizeObserver(measure).observe(stage); measure(); if (!still) setPlaying(true); // 들어오면 바로 자동으로 넘긴다
   fetch('/assets/portfolio/photography/frames.json').then(r => r.ok ? r.json() : []).then(data => { data.forEach((d, i) => { if (frames[i] && d.full) frames[i].full = new URL(d.full, location.href).href; }); if (resting) settled(); }).catch(() => {});
 })();

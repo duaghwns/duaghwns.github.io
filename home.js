@@ -4,7 +4,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
   const root = document.documentElement;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = document.documentElement.dataset.motion ? document.documentElement.dataset.motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
   const COLORS = { paper: '#f2f2f0', dark: '#0e0e0e' };
   const pageTop = el => el.getBoundingClientRect().top + scrollY;
 
@@ -28,11 +28,11 @@
 
   const FRAG = `#version 300 es
   precision highp float;
-  uniform vec2 uRes; uniform float uDpr, uP, uIntro, uCell, uSoft; uniform vec3 uLens; uniform vec4 uRip[3]; uniform vec3 uShot; uniform vec2 uAsp;
+  uniform vec2 uRes; uniform float uDpr, uP, uIntro, uCell, uSoft; uniform vec3 uLens; uniform vec4 uRip[3]; uniform vec3 uShot; uniform vec2 uAsp; uniform vec4 uBox;
   uniform sampler2D uText, uA, uB; out vec4 o;
   const vec3 PAPER = vec3(.949, .949, .941), INK = vec3(.055);
   float txt(vec2 p, float lod) { return textureLod(uText, p / uRes, lod).r; }
-  vec2 fit(vec2 p, float a) { vec2 v = p / uRes; float r = uRes.x / uRes.y; if (r > a) v.y = (v.y - .5) * a / r + .5; else v.x = (v.x - .5) * r / a + .5; return v; }
+  vec2 fit(vec2 p, float a) { vec2 v = (p - uBox.xy) / uBox.zw; float r = uBox.z / uBox.w; if (r > a) v.y = (v.y - .5) * a / r + .5; else v.x = (v.x - .5) * r / a + .5; return v; }
   void main() {
     vec2 f = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y), off = vec2(0.);
     for (int i = 0; i < 3; i++) {                                  // 현상액 물결
@@ -72,25 +72,42 @@
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pr));
     gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
     const U = n => gl.getUniformLocation(pr, n);
-    const u = { res: U('uRes'), dpr: U('uDpr'), p: U('uP'), intro: U('uIntro'), cell: U('uCell'), soft: U('uSoft'), lens: U('uLens'), rip: U('uRip'), shot: U('uShot'), asp: U('uAsp') };
+    const u = { res: U('uRes'), dpr: U('uDpr'), p: U('uP'), intro: U('uIntro'), cell: U('uCell'), soft: U('uSoft'), lens: U('uLens'), rip: U('uRip'), shot: U('uShot'), asp: U('uAsp'), box: U('uBox') };
     ['uText', 'uA', 'uB'].forEach((n, i) => gl.uniform1i(U(n), i));
 
     const tex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([40, 30, 28, 255])); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return t; };
-    const textTex = tex(), shots = [['17', true], ['32', true], ['05', false]].map(([n, large]) => ({ n, large, tex: tex(), asp: 1.5, state: 0 }));
+    const textTex = tex(), shot1 = (file, large, asp) => ({ file, large, asp, tex: tex(), state: 0 });
+    // 가로 화면은 가로 사진, 세로 화면(휴대폰)은 세로 사진
+    const sets = {
+      wide: [['17', 1], ['32', 1], ['terrace', 1], ['31', 2], ['11', 2], ['05', 0], ['28', 2], ['01', 2], ['palace', 1]].map(([n, big]) => // 2: 사진 페이지의 큰 파일을 같이 쓴다
+        shot1(`lens-${n}`, big && (big === 2 ? `portfolio/photography/frame-${n}-large` : `home/lens-${n}-large`), 1.5)),
+      tall: Array.from({ length: 9 }, (_, i) => { const n = `tall-${String(i + 1).padStart(2, '0')}`; return shot1(n, `home/${n}-large`, 2 / 3); })
+    };
+    let shots = heroPin.clientWidth < heroPin.clientHeight ? sets.tall : sets.wide;
+    // 지나간 사진은 그래픽 메모리에서 내린다(다시 나올 때는 브라우저에 저장된 파일을 쓴다)
+    const drop = s => {
+      if (s.state !== 2) return; s.state = 0; s.sharp = false;
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.deleteTexture(s.tex); s.tex = tex();
+    };
     const put = async (s, file) => {
-      const im = await createImageBitmap(await (await fetch(`/assets/home/${file}.webp`)).blob());
+      const im = await createImageBitmap(await (await fetch(`/assets/${file}.webp`)).blob());
       gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
       gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      s.asp = im.width / im.height; s.state = 2; im.close(); if (still) frame(0, 1);
+      s.asp = im.width / im.height; s.px = im.width; s.state = 2; im.close(); if (still) frame(0, 1);
     };
-    // 중간 크기를 먼저 보여 주고, 화면에 나온 사진만 큰 파일로 바꿔 끼운다(데이터 절약 모드에서는 중간 크기만)
-    const sharpen = s => { if (!s.large || s.sharp || s.state !== 2 || navigator.connection?.saveData) return; s.sharp = true; put(s, `lens-${s.n}-large`).catch(() => { s.sharp = false; }); };
-    const load = async s => {
-      if (s.state) return; s.state = 1;
-      try { await put(s, `lens-${s.n}`); } catch { s.state = 0; return; }
+    // 사진을 까는 자리: 가로 화면은 화면 전체, 세로 화면은 이름 크기(세로 사진 한 장이 이름 안에 다 들어온다)
+    const area = () => shots === sets.tall ? [name.x, name.y, name.w, name.h] : [0, 0, W, H];
+    // 중간 크기를 먼저 보여 주고, 화면에 나온 사진이 더 크게 깔릴 때만 큰 파일로 바꿔 끼운다(데이터 절약 모드에서는 중간 크기만)
+    const sharpen = s => {
+      layout(); if (!s.large || s.sharp || s.state !== 2 || navigator.connection?.saveData) return;
+      const [, , w, h] = area(); if (Math.max(w, h * s.asp) * dpr * 1.35 <= s.px) return; // 루페가 1.35배로 키운다
+      s.sharp = true; put(s, s.large).catch(() => { s.sharp = false; });
+    };
+    const load = s => s.state ? s.wait : s.wait = (async () => {
+      s.state = 1; try { await put(s, `home/${s.file}`); } catch { s.state = 0; return; }
       if (s === shots[next]) sharpen(s);
-    };
-    load(shots[0]);
+    })();
+    const begin = () => { load(shots[0]); if (!still) setTimeout(() => load(shots[(next + 1) % shots.length]), 2500); };
 
     let W = 0, H = 0, dpr = 1, name = null;
     const layout = () => {
@@ -100,7 +117,9 @@
       // 이름이 들어갈 자리: 메뉴 아래부터 소개 글 위까지
       const cs = getComputedStyle(heroPin), padX = parseFloat(cs.paddingLeft), top = parseFloat(cs.paddingTop);
       const box = { x: padX, y: top, w: w - padX * 2, h: heroCopy.offsetTop - top };
-      const tall = w < h, chars = [...'염호준'], gap = Math.max(4, w * .008);
+      const tall = w < h, set = tall ? sets.tall : sets.wide;
+      if (set !== shots) { shots.forEach(drop); shots = set; cur = next = 0; begin(); } // 휴대폰을 돌리면 사진도 바꾼다
+      const chars = [...'염호준'], gap = Math.max(4, w * .008);
       const s = .5 * d, tc = document.createElement('canvas'); tc.width = Math.max(2, Math.round(w * s)); tc.height = Math.max(2, Math.round(h * s));
       const c = tc.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, tc.width, tc.height); c.fillStyle = '#fff'; c.scale(s, s);
       c.font = '400 200px "Gasoek Name", sans-serif'; c.textBaseline = 'alphabetic';
@@ -115,6 +134,7 @@
       name = { x: box.x, y: box.y, w: box.w, h: tall ? row * 2 + line : ch };
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, textTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
       gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      sharpen(shots[next]);
     };
 
     const lens = { x: 0, y: 0, tx: 0, ty: 0, seen: -99, ready: false }, rips = [0, 1, 2].map(() => ({ x: 0, y: 0, t: -99 }));
@@ -128,12 +148,13 @@
       }, { passive: true });
       heroPin.addEventListener('click', e => {
         if (e.target.closest('a') || cur !== next) return;
-        const [x, y] = local(e), n = (cur + 1) % shots.length;
+        const [x, y] = local(e), n = (cur + 1) % shots.length, s = shots[n];
         ripple(x, y); lens.tx = x; lens.ty = y; lens.seen = clock;
-        if (shots[n].state === 2) { next = n; shot = { x, y, t: clock }; sharpen(shots[n]); load(shots[(n + 1) % shots.length]); } else load(shots[n]);
+        const turn = () => { if (cur !== next || (cur + 1) % shots.length !== n || shots[n] !== s || s.state !== 2) return; next = n; shot = { x, y, t: clock }; sharpen(s); load(shots[(n + 1) % shots.length]); };
+        s.state === 2 ? turn() : load(s).then(turn); // 아직 받는 중이면 다 받는 대로 바꾼다
       });
-      setTimeout(() => load(shots[1]), 2500);
     }
+    begin();
 
     function frame(now, dt) {
       layout(); clock = now; if (!born) born = now;
@@ -144,14 +165,15 @@
       const k = 1 - Math.exp(-dt * (idle ? 1.6 : 9)); lens.x += (lens.tx - lens.x) * (still ? 0 : k); lens.y += (lens.ty - lens.y) * (still ? 0 : k);
       const R = clamp(Math.min(W, H) * .2, 76, 210) * smooth(.45, 1, intro) * (1 - smooth(.08, .42, p));
       const age = now - shot.t, rad = cur === next ? -10 : age * 900;
-      if (cur !== next && rad > Math.hypot(W, H)) cur = next;
+      if (cur !== next && rad > Math.hypot(lens.x - shot.x, lens.y - shot.y) + R) { // 루페 안이 다 바뀌면 끝. 바로 또 누를 수 있다
+        cur = next; shots.forEach((s, i) => { if (i !== cur && i !== (cur + 1) % shots.length) drop(s); }); }
       gl.viewport(0, 0, cv.width, cv.height);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shots[cur].tex);
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, shots[next].tex);
       gl.uniform2f(u.res, cv.width, cv.height); gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.p, p); gl.uniform1f(u.intro, intro);
       const cell = clamp(W / 200, 4, 7.5) * dpr; gl.uniform1f(u.cell, cell); gl.uniform1f(u.soft, Math.log2(cell * .62)); gl.uniform3f(u.lens, lens.x * dpr, lens.y * dpr, R * dpr);
       gl.uniform4fv(u.rip, rips.flatMap(r => [r.x * dpr, r.y * dpr, Math.min(9, now - r.t), now - r.t < 4 ? 1 : 0]));
-      gl.uniform3f(u.shot, shot.x * dpr, shot.y * dpr, (cur === next ? -10 : rad) * dpr); gl.uniform2f(u.asp, shots[cur].asp, shots[next].asp);
+      gl.uniform3f(u.shot, shot.x * dpr, shot.y * dpr, (cur === next ? -10 : rad) * dpr); gl.uniform2f(u.asp, shots[cur].asp, shots[next].asp); gl.uniform4f(u.box, ...area().map(v => v * dpr));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       heroCopy.style.opacity = 1 - smooth(.06, .3, p); heroCopy.style.visibility = p > .3 ? 'hidden' : '';
     }
@@ -232,7 +254,7 @@
   let pinned = false, dist = 0, x = 0, tx = 0;
   const reel = k => { const n = shown().length; now.textContent = Math.round(k * (n - 1)) + 1; all.textContent = n; bar.style.setProperty('--x', clamp((k * (n - 1) + 1) / n)); };
   const layoutTrack = () => {
-    pinned = !still && innerWidth >= 900 && innerHeight >= 600;
+    pinned = !still && innerWidth >= 900 && innerHeight >= 460;
     programs.classList.toggle('pinned', pinned);
     if (!pinned) { track.style.transform = ''; programs.style.removeProperty('--run'); reelNative(); return; }
     dist = Math.max(0, track.scrollWidth - root.clientWidth);

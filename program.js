@@ -3,7 +3,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement, still = root.dataset.motion ? root.dataset.motion === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
   const COLORS = { paper: '#f2f2f0', dark: '#0e0e0e' };
   const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
 
@@ -68,7 +68,7 @@
   });
 
   /* ---------- 멈춰 있는 화면판: 글이 가운데를 지나면 망점으로 바뀐다 ---------- */
-  const wide = matchMedia('(min-width: 900px) and (min-height: 600px)'), entered = new WeakSet();
+  const wide = matchMedia('(min-width: 900px) and (min-height: 460px)'), entered = new WeakSet();
   const enter = plate => { if (entered.has(plate)) return; entered.add(plate); plate.classList.add('live-in'); plate.dispatchEvent(new Event('enter')); };
   $$('.plate').forEach(p => new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting) && (!p.closest('.live') || p.classList.contains('on'))) { o.disconnect(); enter(p); } }, { threshold: .35 }).observe(p));
   $$('.story').forEach(story => {

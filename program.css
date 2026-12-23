@@ -57,7 +57,7 @@ ol { list-style: none; }
 .phones img { width: 100%; height: auto; border-radius: clamp(8px, 1.2vw, 18px); }
 .phones img:nth-child(2) { transform: translateY(-4%); }
 
-@media (min-width: 900px) and (min-height: 600px) {
+@media (min-width: 900px) and (min-height: 460px) {
   .step { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; margin-bottom: 8svh; }
   .plate { min-height: 0; height: min(78svh, 860px); padding: clamp(28px, 3vw, 56px); }
   .step-copy { padding: 0 var(--pad) 0 clamp(32px, 4vw, 76px); }
@@ -251,7 +251,7 @@ ol { list-style: none; }
 .names li:first-child { border-radius: 10px 10px 0 0; } .names li:last-child { border-radius: 0 0 10px 10px; }
 .names b { color: #fff; font-weight: 600; }
 
-@media (max-width: 899px), (max-height: 599px) {
+@media (max-width: 899px), (max-height: 459px) {
   .p-hero { grid-template-columns: 1fr; height: auto; min-height: 0; max-height: none; }
   .p-scene { order: -1; height: min(92vw, 66svh); min-height: 260px; }
   .p-copy { padding: 20px var(--pad) 9svh; }
@@ -278,9 +278,9 @@ ol { list-style: none; }
   .doc tr { padding: 12px 0; border-bottom: 1px solid var(--hair); } .doc td { padding: 2px 0; border: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .faq summary::after { transition: none; }
-  .plate.live-in .heat i, .flash::after { animation: none; }
-  .flash::after { opacity: 0; }
+  html:not([data-motion=on]) .faq summary::after { transition: none; }
+  html:not([data-motion=on]) .plate.live-in .heat i, html:not([data-motion=on]) .flash::after { animation: none; }
+  html:not([data-motion=on]) .flash::after { opacity: 0; }
 }
 
 .list.plain li h3::before { content: none; }

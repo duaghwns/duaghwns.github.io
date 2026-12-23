@@ -452,3 +452,8 @@ body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, Roboto, san
     .mobile-spacer { display: none; }
     .upload-card, .setting-card, .list-card, .result-card, .preview-card { display: block !important; }
 }
+/* 하단 메뉴를 화면 테마에 맞춘다 */
+.app-container .sc-footer.sc-footer-card { background: none; box-shadow: none; color: var(--text-sub); text-align: center; }
+.app-container .sc-footer nav { justify-content: center; }
+.app-container .sc-footer a { color: var(--text-sub); }
+.app-container .sc-footer a:hover { color: var(--text-main); }

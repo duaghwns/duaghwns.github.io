@@ -46,4 +46,4 @@ main{padding:0 0 18px}
 @media(max-width:900px){.gallery-header{height:84px}}
 @media(max-width:550px){.gallery-header{height:76px}.gallery-kicker{margin-bottom:16px}.gallery-footer{min-height:0;padding-bottom:18px}.index-button{font-size:13px;padding:8px 16px}}
 @media(max-height:520px){.gallery-header{height:56px}.gallery-kicker{display:none}.gallery-caption{margin-top:14px}.progress{margin-top:12px}.stage{min-height:180px}.gallery-center{flex-direction:row}.gallery-footer{padding-bottom:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{transition:none!important;animation:none!important}}

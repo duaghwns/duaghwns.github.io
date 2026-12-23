@@ -144,6 +144,14 @@ html:not(.gl) .hero { height: auto; background: var(--paper); }
 .pinned .card { width: clamp(330px, 27.5vw, 460px); display: grid; grid-row: span 2; grid-template-rows: subgrid; }
 .pinned .shot { aspect-ratio: auto; min-height: 0; }
 @media (max-height: 760px) { .pinned .desc { display: none; } }
+/* 배율이 큰 윈도우 노트북처럼 낮은 창: 여백을 줄여 그림이 들어갈 높이를 남긴다 */
+@media (max-height: 640px) {
+  .pinned .programs-pin { gap: 12px; padding-bottom: 16px; }
+  .pinned .programs-head h2 { font-size: 28px; }
+  .pinned .info { padding: 12px 16px; }
+  .pinned .req { margin-top: 4px; }
+  .pinned .acts { padding-top: 8px; }
+}
 
 /* 사진 */
 .photo { position: relative; height: 300svh; background: var(--dark); color: #fff; }
@@ -202,8 +210,8 @@ html:not(.gl) .hero { height: auto; background: var(--paper); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .hero { height: auto; }
-  .photo { height: 100svh; }
-  .top, .dots, .rows span { transition: none; }
+  html:not([data-motion=on]) { scroll-behavior: auto; }
+  html:not([data-motion=on]) .hero { height: auto; }
+  html:not([data-motion=on]) .photo { height: 100svh; }
+  html:not([data-motion=on]) .top, html:not([data-motion=on]) .dots, html:not([data-motion=on]) .rows span { transition: none; }
 }
