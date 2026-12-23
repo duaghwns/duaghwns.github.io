@@ -51,12 +51,13 @@ const guideContent = {
 
 const I18N = {
   ko: {
+    chartEmpty: "ZIP을 올리면 여기에 비율이 나와요.",
     title: "인스타 팔로우 추적",
     ads: "( 광고 영역 )",
     drop_past:
-      "과거 ZIP (followers_1.json + following.json 포함)<br><input type='file' id='pastInput' accept='.zip'>",
+      "<strong>과거 ZIP</strong><small>(followers_1.json + following.json 포함)</small><input type='file' id='pastInput' accept='.zip'>",
     drop_now:
-      "현재 ZIP (followers_1.json + following.json 포함)<br><input type='file' id='currentInput' accept='.zip'>",
+      "<strong>현재 ZIP</strong><small>(followers_1.json + following.json 포함)</small><input type='file' id='currentInput' accept='.zip'>",
     search: "아이디 검색",
     empty: "없음",
     lists: [
@@ -81,8 +82,8 @@ const I18N = {
         title: "🤝 맞팔(상호 팔로우) 계정",
       },
     ],
-    follow: "✅ 내가 팔로우함",
-    notfollow: "❌ 팔로우 안함",
+    follow: "내가 팔로우함",
+    notfollow: "팔로우 안 함",
     sort: {
       follow: "팔로우",
       date: "날짜",
@@ -99,15 +100,15 @@ const I18N = {
     chartTabs: [
       {
         key: "follow",
-        label: "팔로워/팔로잉 비율",
+        label: "팔로워/팔로잉",
       },
       {
         key: "diff",
-        label: "언팔로우/새팔로워 비율",
+        label: "언팔/새 팔로워",
       },
       {
         key: "oneway",
-        label: "일방팔로우 비율",
+        label: "일방 팔로우",
       },
     ],
     all: "전체",
@@ -135,12 +136,13 @@ const I18N = {
       "아이디를 누르면 작은 창 하나에서 차례로 열려요. 로그인 상태에서 '페이지를 찾을 수 없음'인데 시크릿 창에서는 프로필이 보인다면 상대가 나를 차단한 거예요. 시크릿 창에서도 안 보이면 비활성화·탈퇴·아이디 변경이에요.",
   },
   en: {
+    chartEmpty: "Upload your ZIP to see the ratios here.",
     title: "Instagram Follow Tracker",
     ads: "( Ads Area )",
     drop_past:
-      "Past ZIP (includes followers_1.json + following.json)<br><input type='file' id='pastInput' accept='.zip'>",
+      "<strong>Past ZIP</strong><small>(includes followers_1.json + following.json)</small><input type='file' id='pastInput' accept='.zip'>",
     drop_now:
-      "Current ZIP (includes followers_1.json + following.json)<br><input type='file' id='currentInput' accept='.zip'>",
+      "<strong>Current ZIP</strong><small>(includes followers_1.json + following.json)</small><input type='file' id='currentInput' accept='.zip'>",
     search: "Search ID",
     empty: "Empty",
     lists: [
@@ -165,8 +167,8 @@ const I18N = {
         title: "🤝 Mutual Follows",
       },
     ],
-    follow: "✅ I Follow",
-    notfollow: "❌ Not Following",
+    follow: "I follow",
+    notfollow: "Not following",
     sort: {
       follow: "Follow",
       date: "Date",
@@ -187,11 +189,11 @@ const I18N = {
       },
       {
         key: "diff",
-        label: "Unfollower/New Follower Ratio",
+        label: "Unfollowed/New",
       },
       {
         key: "oneway",
-        label: "One-way Follows",
+        label: "One-way",
       },
     ],
     all: "All",
@@ -220,12 +222,13 @@ const I18N = {
       "Clicking an ID opens it in one small window. If a profile shows 'Page not found' while logged in but appears in a private window, that account blocked you. If it's missing in a private window too, it was deactivated, deleted, or renamed.",
   },
   ja: {
+    chartEmpty: "ZIPをアップロードすると、ここに比率が表示されます。",
     title: "インスタフォロー追跡",
     ads: "（広告エリア）",
     drop_past:
-      "過去ZIP（followers_1.json＋following.json含む）<br><input type='file' id='pastInput' accept='.zip'>",
+      "<strong>過去ZIP</strong><small>（followers_1.json＋following.json含む）</small><input type='file' id='pastInput' accept='.zip'>",
     drop_now:
-      "現在ZIP（followers_1.json＋following.json含む）<br><input type='file' id='currentInput' accept='.zip'>",
+      "<strong>現在ZIP</strong><small>（followers_1.json＋following.json含む）</small><input type='file' id='currentInput' accept='.zip'>",
     search: "ID検索",
     empty: "なし",
     lists: [
@@ -250,8 +253,8 @@ const I18N = {
         title: "🤝 相互フォロー",
       },
     ],
-    follow: "✅ フォロー中",
-    notfollow: "❌ フォローしていない",
+    follow: "フォロー中",
+    notfollow: "フォローしていない",
     sort: {
       follow: "フォロー",
       date: "日付",
@@ -272,11 +275,11 @@ const I18N = {
       },
       {
         key: "diff",
-        label: "アンフォロー/新フォロワー比率",
+        label: "アンフォロー/新規",
       },
       {
         key: "oneway",
-        label: "一方フォロー比率",
+        label: "片方のみ",
       },
     ],
     all: "すべて",
@@ -305,12 +308,13 @@ const I18N = {
       "IDをクリックすると小さなウィンドウ1つで順に開きます。ログイン中は「ページが見つかりません」なのにシークレットウィンドウでは表示される場合、相手にブロックされています。シークレットでも表示されなければ無効化・退会・ID変更です。",
   },
   zh: {
+    chartEmpty: "上传 ZIP 后，这里会显示比例。",
     title: "Instagram 粉丝追踪",
     ads: "（广告位）",
     drop_past:
-      "过去ZIP（包含followers_1.json和following.json）<br><input type='file' id='pastInput' accept='.zip'>",
+      "<strong>过去ZIP</strong><small>（包含followers_1.json和following.json）</small><input type='file' id='pastInput' accept='.zip'>",
     drop_now:
-      "当前ZIP（包含followers_1.json和following.json）<br><input type='file' id='currentInput' accept='.zip'>",
+      "<strong>当前ZIP</strong><small>（包含followers_1.json和following.json）</small><input type='file' id='currentInput' accept='.zip'>",
     search: "搜索ID",
     empty: "无",
     lists: [
@@ -335,8 +339,8 @@ const I18N = {
         title: "🤝 互相关注",
       },
     ],
-    follow: "✅ 我已关注",
-    notfollow: "❌ 未关注",
+    follow: "我已关注",
+    notfollow: "未关注",
     sort: {
       follow: "关注",
       date: "日期",
@@ -346,15 +350,15 @@ const I18N = {
     chartTabs: [
       {
         key: "follow",
-        label: "粉丝/关注比例",
+        label: "粉丝/关注",
       },
       {
         key: "diff",
-        label: "取关/新粉丝比例",
+        label: "取关/新粉丝",
       },
       {
         key: "oneway",
-        label: "单向关注比例",
+        label: "单向关注",
       },
     ],
     all: "全部",

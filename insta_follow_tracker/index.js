@@ -70,14 +70,23 @@ function setLang(lang) {
 function renderAllI18n() {
   document.getElementById("mainTitle").innerText = getText("title");
   renderGuide();
-  document.getElementById("pastDrop").innerHTML = getText("drop_past");
-  document.getElementById("currentDrop").innerHTML = getText("drop_now");
+  document.documentElement.lang = currentLang;
+  renderDrop("pastDrop", "drop_past");
+  renderDrop("currentDrop", "drop_now");
   renderPreviewOption();
   renderListToggles();
   renderLists(listDataCache);
   renderLangSelect();
   renderChartTabs();
   updateChart(chartDataSnapshot);
+}
+
+// 언어를 바꿔도 이미 고른 파일이 남도록 기존 input을 그대로 옮긴다
+function renderDrop(id, key) {
+  const zone = document.getElementById(id);
+  const input = zone.querySelector("input");
+  zone.innerHTML = getText(key);
+  if (input) zone.querySelector("input").replaceWith(input);
 }
 
 function renderGuide() {
@@ -129,7 +138,6 @@ function renderListToggles() {
 
   let dragging = false;
   let dragFrom = null;
-  let ghost = null;
   let dragOver = null;
   const config = getListConfig();
 
@@ -148,20 +156,11 @@ function renderListToggles() {
       dragging = true;
       dragFrom = idx;
       dragOver = idx;
-      ghost = btn.cloneNode(true);
-      ghost.classList.add("drag-ghost");
-      ghost.style.width = btn.offsetWidth + "px";
-      ghost.style.height = btn.offsetHeight + "px";
-      ghost.style.left = e.clientX - 30 + "px";
-      ghost.style.top = e.clientY - 20 + "px";
-      document.body.appendChild(ghost);
-      setTimeout(() => (btn.style.visibility = "hidden"), 1);
+      setTimeout(() => btn.classList.add("dragging"), 1);
     };
     btn.ondragend = () => {
       dragging = false;
       dragFrom = null;
-      if (ghost) document.body.removeChild(ghost);
-      ghost = null;
       Array.from(wrap.children).forEach((el) => el.classList.remove("drag-placeholder"));
       renderListToggles();
     };
@@ -186,22 +185,8 @@ function renderListToggles() {
         renderLists(listDataCache);
       }
     };
-    btn.onmousemove = (e) => {
-      if (ghost) {
-        ghost.style.left = e.clientX - 30 + "px";
-        ghost.style.top = e.clientY - 20 + "px";
-      }
-    };
     wrap.appendChild(btn);
   });
-
-  document.onmousemove = function (e) {
-    const g = document.querySelector(".drag-ghost");
-    if (g) {
-      g.style.left = e.clientX - 30 + "px";
-      g.style.top = e.clientY - 20 + "px";
-    }
-  };
 
   allListsVisible = getListConfig().every((l) => visibleLists[l.id]);
   allBtn.classList.toggle("selected", allListsVisible);
@@ -307,10 +292,7 @@ document.addEventListener("change", function (e) {
 
 function formatDate(ts) {
   if (!ts) return "";
-  const d = new Date(ts * 1000);
-  const mm = (d.getMonth() + 1).toString().padStart(2, "0");
-  const dd = d.getDate().toString().padStart(2, "0");
-  return `📅 ${d.getFullYear()}년 ${mm}월 ${dd}일`;
+  return new Date(ts * 1000).toLocaleDateString(currentLang, { year: "numeric", month: "short", day: "numeric" });
 }
 
 // 아이디 위치가 파일/내보내기 버전마다 다름
@@ -474,7 +456,7 @@ function renderRow(listId, item) {
     html += `<td><span class="status-badge status-${item.status}" title="${statusHelp(item.status)}">${statusText(item.status)}</span></td>`;
     tr.className = "status-row-" + item.status;
   } else if (listId === "newFollowers") {
-    html += `<td>${item.isFollowing ? getText("follow") : getText("notfollow")}</td>`;
+    html += `<td><span class="status-badge${item.isFollowing ? " status-unfollowed" : ""}">${item.isFollowing ? getText("follow") : getText("notfollow")}</span></td>`;
   } else {
     html += `<td>${formatDate(item.timestamp)}</td>`;
   }
@@ -521,16 +503,16 @@ function fillTbody(tbody, listId, items) {
 
 function sortButtonHtml(listId) {
   if (DATE_SORT_LISTS.includes(listId)) {
-    const arrow = sortOrders[listId].order === "desc" ? "⬇️" : "⬆️";
-    return `<button class="sort-btn" onclick="toggleSort('${listId}', 'timestamp')">${getText("sort").date}${arrow}</button>`;
+    const arrow = sortOrders[listId].order === "desc" ? "↓" : "↑";
+    return `<button class="sort-btn" onclick="toggleSort('${listId}', 'timestamp')">${getText("sort").date} ${arrow}</button>`;
   }
   if (listId === "unfollowers") {
-    const arrow = sortOrders.unfollowers.order === "asc" ? "⬇️" : "⬆️";
-    return `<button class="sort-btn" onclick="toggleSort('unfollowers', 'status')">${getText("sort").status}${arrow}</button>`;
+    const arrow = sortOrders.unfollowers.order === "asc" ? "↓" : "↑";
+    return `<button class="sort-btn" onclick="toggleSort('unfollowers', 'status')">${getText("sort").status} ${arrow}</button>`;
   }
   if (listId === "newFollowers") {
-    const arrow = sortOrders.newFollowers.order === "asc" ? "⬇️" : "⬆️";
-    return `<button class="sort-btn" onclick="toggleSort('newFollowers', 'isFollowing')">${getText("sort").follow}${arrow}</button>`;
+    const arrow = sortOrders.newFollowers.order === "asc" ? "↓" : "↑";
+    return `<button class="sort-btn" onclick="toggleSort('newFollowers', 'isFollowing')">${getText("sort").follow} ${arrow}</button>`;
   }
   return "";
 }
@@ -597,6 +579,11 @@ function updateChart(data) {
   }
 
   const total = values.reduce((a, b) => a + b, 0);
+  // 파일을 올리기 전에는 빈 차트 대신 안내 문구를 보여 준다
+  const empty = document.getElementById("chartEmpty");
+  empty.textContent = getText("chartEmpty");
+  empty.hidden = total > 0;
+  document.querySelector(".chart-box").hidden = total === 0;
   const chartData = {
     labels: labels.map((label, i) => `${label} ${total ? Math.round((values[i] * 1000) / total) / 10 : 0}%`),
     datasets: [{ data: values, backgroundColor: colors }],

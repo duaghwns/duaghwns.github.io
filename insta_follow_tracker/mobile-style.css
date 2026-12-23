@@ -1,126 +1,115 @@
+@media (max-width: 1100px) {
+  /* 좁은 화면: 받는 방법 → 파일 올리기 → 차트 순서 */
+  .guide {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .dropzones {
+    order: 1;
+    flex: 1 1 100%;
+    flex-direction: row;
+    min-width: 0;
+  }
+  .guide.chart-wrap {
+    order: 2;
+  }
+  .upload-section {
+    gap: 20px;
+  }
+}
 @media (max-width: 768px) {
   body {
     padding: 16px;
   }
-  .intro-section,
-  .content-section {
-    width: 100%;
-    margin-top: 24px;
+  .main-title-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  h1 {
+    font-size: 1.3em;
+    min-height: 38px;
+    margin-bottom: 4px;
+  }
+  .bank,
+  .madeby {
+    margin-left: 0;
+  }
+  .lang-toggle {
+    top: 16px;
+    right: 16px;
+  }
+  .lang-select {
+    font-size: 16px;
+  }
+  .intro-section {
+    margin: 12px 0 16px;
   }
   .intro-lead {
-    padding: 16px;
+    padding: 16px 18px;
     font-size: 0.97em;
+  }
+  .guide {
+    padding: 18px;
+  }
+  .upload-section {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .dropzones {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dropzone {
+    padding: 20px 16px;
+  }
+  .chart-tab-btn {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .list-toggles {
+    gap: 8px;
+  }
+  .list-toggle-btn {
+    padding: 10px 14px;
+    font-size: 0.92em;
+  }
+  /* 목록은 세로로 쌓고, 길면 목록 안에서 스크롤 */
+  .lists {
+    flex-direction: column;
+    overflow-x: visible;
+    gap: 14px;
+  }
+  .list {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+    max-height: 420px;
+    padding: 0 16px 14px;
+  }
+  .list-sticky-header {
+    padding-top: 18px;
   }
   .content-section {
     grid-template-columns: 1fr;
     gap: 16px;
+    margin-top: 28px;
   }
   .content-section article {
-    padding: 16px 18px;
+    padding: 18px;
   }
   .content-section h2 {
     font-size: 1.12em;
   }
-  .upload-section {
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 16px;
+}
+/* 손가락으로 누르는 기기 (아이패드 포함) */
+@media (pointer: coarse) {
+  .status-chip {
+    padding: 7px 11px;
   }
-  .guide, .guide.chart-wrap {
-    width: 95%;
-    min-width: unset;
-    padding: 12px;
-    font-size: 0.95em;
-  }
-  .dropzones {
-    min-width: unset;
-    width: 100%;
-    gap: 12px;
-  }
-  .ads-area {
-    min-height: 70px;
-    height: auto;
-    font-size: 0.93em;
-    margin: 0;
-  }
-  .lists {
-    flex-direction: column;
-    overflow-x: unset;
-    height: auto;
-    gap: 12px;
-  }
-  .list {
-    min-width: unset;
-    width: 97%;
-    padding: 0 7px 12px 7px;
-    font-size: 0.97em;
-  }
-  .main-title-wrap {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-  h1 {
-    font-size: 1.18em;
-  }
-
-  .lang-toggle {
-    position: absolute;
-    margin-top: 5px;
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-  }
-
-    /* font size */
-  .lang-select, .list-toggle-btn, .chart-tab-btn {
-    font-size: 0.68em;
-    padding: 9px 18px;
-  }
-  .list-toggle-btn {
-    font-size: 0.98em;
-    padding: 8px 14px;
-    border-radius: 15px;
-  }
-
-  /* 모바일에서도 광고 노출 + 화면 폭에 맞춰 반응형 */
-  .dropzones .ads-area {
-    display: flex;
-    width: 100%;
-    flex: 0 0 auto;
-    min-height: 90px;
-    margin: 0;
+  /* 16px보다 작으면 iOS가 화면을 확대한다 */
+  .search-box input,
+  .lang-select {
+    font-size: 16px;
   }
 }
-
-@media (max-width: 400px) {
-  .guide, .guide.chart-wrap {
-    padding: 8px;
-    font-size: 0.92em;
-  }
-  .main-title-wrap {
-    padding: 0 2px;
-  }
-  .dropzone {
-    padding: 10px;
-    font-size: 0.95em;
-  }
-  .list {
-    font-size: 0.92em;
-    padding: 0 2px 10px 2px;
-  }
-  .ads-area-text {
-    font-size: 0.89em;
-  }
-    /* font size */
-  .lang-select, .list-toggle-btn, .chart-tab-btn {
-    font-size: 1em;
-    padding: 9px 18px;
-  }
-  .list-toggle-btn {
-    font-size: 0.98em;
-    padding: 8px 14px;
-    border-radius: 15px;
-  }
-}
-
