@@ -73,12 +73,16 @@
     <priority>0.3</priority>
   </url>
   <url><loc>https://duaghwns.github.io/photography/</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://duaghwns.github.io/great-wall/</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://duaghwns.github.io/padkey/</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://duaghwns.github.io/tickit/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://duaghwns.github.io/padkey/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://duaghwns.github.io/tickit/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://duaghwns.github.io/tickit/privacy.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://duaghwns.github.io/tickit/terms.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://duaghwns.github.io/seedlog/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://duaghwns.github.io/seedlog/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://duaghwns.github.io/seedlog/privacy.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://duaghwns.github.io/seedlog/support.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://duaghwns.github.io/hancut/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://duaghwns.github.io/hancut/mobile/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://duaghwns.github.io/silnun/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://duaghwns.github.io/photosorter/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://duaghwns.github.io/neatline/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

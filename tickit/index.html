@@ -1,65 +1,136 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-scenes="large">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tickit — 할 일을 바탕화면 위에.</title>
 <meta name="description" content="바탕화면 위에 스티커처럼 떠 있는 할 일 메모. 완료 기록 캘린더와 통계, 오늘 모아보기, Google Tasks·Google 캘린더 연동을 지원하는 무료 Windows 앱 Tickit.">
 <link rel="canonical" href="https://duaghwns.github.io/tickit/">
-<meta property="og:type" content="website"><meta property="og:title" content="Tickit — 할 일을 바탕화면 위에."><meta property="og:description" content="바탕화면에 붙여 두는 할 일 메모. 체크한 일은 기록으로 쌓입니다. 무료 Windows 앱."><meta property="og:url" content="https://duaghwns.github.io/tickit/"><meta property="og:image" content="https://duaghwns.github.io/tickit/images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tickit — 할 일을 바탕화면 위에.">
+<meta property="og:description" content="바탕화면에 붙여 두는 할 일 메모. 체크한 일은 기록으로 쌓입니다. 무료 Windows 앱.">
+<meta property="og:url" content="https://duaghwns.github.io/tickit/">
+<meta property="og:image" content="https://duaghwns.github.io/tickit/images/icon.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/tickit/images/icon.png"><link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/tickit/tickit.css">
+<link rel="icon" href="/tickit/images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/program.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tickit","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10, Windows 11","url":"https://duaghwns.github.io/tickit/","downloadUrl":"https://github.com/duaghwns/Tickit-releases/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":"Yeom Hojoon"}}</script>
+<script defer src="/home-scenes.js"></script>
+<script defer src="/program.js"></script>
 </head>
-<body>
-<a class="skip-link" href="#main">본문으로 건너뛰기</a>
-<header class="site-header wrap"><a class="brand" href="/" aria-label="Yeom Hojoon 홈"><span class="brand-dot" aria-hidden="true">yh.</span><span>Yeom Hojoon</span></a><nav aria-label="메인 메뉴"><a href="/#programs">모든 프로그램</a><a href="#features">기능</a><a href="#install">설치 안내</a></nav></header>
-<main id="main">
-<section class="product-hero wrap" aria-labelledby="hero-title">
- <div class="hero-copy"><div class="product-identity"><img src="/tickit/images/icon.png" alt="" width="60" height="60"><div><span class="small-label">Stick it. Tick it.</span><p>Tickit <span class="platform-pill">for Windows</span></p></div></div>
- <h1 id="hero-title">할 일을<br>바탕화면<br><em>위에.</em></h1>
- <p class="hero-description">창 뒤에 숨지 않는 할 일 메모.<br>체크한 일은 기록으로 쌓여, 내가 해 온 일을 돌아보게 해 줘요.</p>
- <div class="hero-actions"><a class="primary-action" href="https://github.com/duaghwns/Tickit-releases/releases/latest" data-download>Windows용 무료 다운로드 <span aria-hidden="true">↓</span></a><a class="text-action" href="#features">기능 살펴보기 ↓</a></div>
- <p class="download-note">무료 · Windows 10/11 · 데이터는 내 PC에만 저장</p></div>
- <div class="hero-visual"><span class="visual-caption small-label">Your desktop, your list.</span>
-  <div class="desk" role="img" aria-label="바탕화면 위에 떠 있는 Tickit 메모 두 개. 할 일, 별표, 기한, 하위 할 일, 완료 항목이 보인다.">
-   <div class="sticker sticker--a" aria-hidden="true"><div class="sticker-head"><span>오늘 할 일</span><span>2/6</span></div><ul>
-    <li><i class="cb"></i><span>주간 회의 자료 정리</span><i class="star">★</i></li>
-    <li><i class="cb"></i><span>디자인 리뷰 피드백 반영</span><em class="due">오늘</em></li>
-    <li class="sub"><i class="cb"></i><span>아이콘 여백 맞추기</span></li>
-    <li><i class="cb"></i><span>견적서 메일 회신</span><em class="due due--soft">내일</em></li>
-    <li class="done"><i class="cb"></i><span>배포 체크리스트 확인</span></li>
-    <li class="done"><i class="cb"></i><span>점심 예약</span></li></ul></div>
-   <div class="sticker sticker--b" aria-hidden="true"><div class="sticker-head"><span>장보기</span><span>1/3</span></div><ul>
-    <li><i class="cb"></i><span>우유, 달걀</span></li>
-    <li><i class="cb"></i><span>세탁 세제</span><em class="due due--soft">매주</em></li>
-    <li class="done"><i class="cb"></i><span>커피 원두</span></li></ul></div>
-   <div class="desk-bar" aria-hidden="true"><span>14:02</span><img src="/tickit/images/icon.png" alt=""></div>
-  </div>
-  <div class="visual-footer"><span>필요한 만큼만, 늘 보이는 곳에.</span><span aria-hidden="true">✓ ✓ ✓</span></div></div>
-</section>
-<div class="spec-strip wrap" aria-label="주요 기능"><span>떠 있는 스티커 메모</span><span>완료 기록 캘린더 · 통계</span><span>오늘 모아보기 · 기한 알림</span><span>Google Tasks · 캘린더 연동</span></div>
-<section class="feature-section wrap" id="features" aria-labelledby="features-title">
- <div class="section-intro"><span class="small-label">01 / Always in sight</span><h2 id="features-title">해야 할 일은,<br>눈앞에 두세요.</h2><p>앱을 열어 찾아보는 대신, 바탕화면에 붙여 두세요.<br>메모마다 따로 떠 있어 위치와 색을 자유롭게 정할 수 있어요.</p></div>
- <div class="feature-layout"><div class="feature-copy"><span class="feature-number">01 — Stickers</span><h3>가볍게 적고,<br>바로 체크.</h3><p>할 일을 적고 체크하면 완료 항목은 자연스럽게 아래로 내려가요. 중요한 일은 별표로 위에 고정하고, 큰 일은 하위 할 일로 나눌 수 있어요.</p><ul class="quiet-list"><li><span>기한 · 반복</span>오늘·내일·날짜 기한, 매일·매주 반복</li><li><span>정리</span>끌어서 순서 바꾸기, 여러 항목 함께 이동</li><li><span>템플릿</span>자주 쓰는 목록을 저장해 새 메모로</li></ul></div><figure class="screen-panel"><div class="mock-card" role="img" aria-label="여러 메모의 오늘 할 일과 Google 캘린더 일정을 한 곳에 모은 오늘 모아보기 화면 예시"><h4>오늘 모아보기</h4><div class="mock-sub">12월 9일 화요일 · 할 일 4 · 일정 2</div>
-   <div class="mock-group" aria-hidden="true">오늘 일정</div><ul class="today-list" aria-hidden="true"><li><i class="ev-dot"></i><span class="ev-time">10:00</span><span>팀 스탠드업</span></li><li><i class="ev-dot" style="background:#f5a97c"></i><span class="ev-time">14:00</span><span>디자인 리뷰</span></li></ul>
-   <div class="mock-group" aria-hidden="true">오늘까지</div><ul class="today-list" aria-hidden="true"><li><i class="cb"></i><span>디자인 리뷰 피드백 반영</span><span class="from">오늘 할 일</span></li><li><i class="cb"></i><span>월간 보고서 초안</span><span class="from">업무</span></li><li class="done"><i class="cb"></i><span>배포 체크리스트 확인</span><span class="from">오늘 할 일</span></li></ul></div><figcaption>여러 메모에 흩어진 오늘 할 일과 일정을 한 곳에서.</figcaption></figure></div>
- <div class="feature-layout reverse"><div class="feature-copy"><span class="feature-number">02 — Your record</span><h3>체크한 만큼,<br>남는 기록.</h3><p>완료한 할 일은 날짜별로 쌓여요. 캘린더에서 하루하루를 돌아보고, 통계와 주간 리포트로 흐름을 확인하세요.</p><p>쌓인 기록은 주간·월간 업무일지로 정리해 바로 붙여 넣을 수 있어요.</p></div><figure class="screen-panel"><div class="mock-card" role="img" aria-label="최근 18주의 완료 기록을 색의 진하기로 보여 주는 히트맵과 요약 통계 예시"><h4>완료 기록</h4><div class="mock-sub">최근 18주</div><div class="heat" aria-hidden="true"><i class="l1"></i><i></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i></i><i class="l1"></i><i></i><i></i><i></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i class="l3"></i><i class="l1"></i><i></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l4"></i><i class="l3"></i><i></i><i></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i></i><i></i><i class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i></i><i></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i></i><i class="l3"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i></i><i></i></div><div class="stats" aria-hidden="true"><div><b>312</b><span>완료한 할 일</span></div><div><b>18</b><span>이번 주 완료</span></div><div><b>21</b><span>이번 주 새 할 일</span></div></div></div><figcaption>진할수록 그날 더 많이 해낸 날이에요.</figcaption></figure></div>
- <p class="image-note">화면은 Tickit의 실제 화면을 단순화한 예시입니다.</p>
-</section>
-<section class="feature-section wrap" id="google" aria-labelledby="google-title">
- <div class="section-intro"><span class="small-label">02 / Works with Google</span><h2 id="google-title">휴대폰에서도,<br>같은 할 일.</h2><p>Google 계정을 연결하면 메모가 Google Tasks와 동기화되고,<br>Google 캘린더 일정이 함께 보여요. 쓰지 않아도 되는 선택 기능이에요.</p></div>
- <div class="feature-layout"><div class="feature-copy"><span class="feature-number">03 — Sync</span><h3>메모 하나,<br>목록 하나.</h3><p>메모마다 같은 이름의 Google Tasks 목록이 만들어지고, 할 일 내용·완료·기한이 양쪽으로 반영돼요. 휴대폰의 Google Tasks 앱에서 체크해도 Tickit에 그대로 들어와요.</p><ul class="quiet-list"><li><span>Google Tasks</span>내용 · 완료 · 기한 양방향 동기화</li><li><span>Google 캘린더</span>오늘 모아보기·캘린더에 일정 표시 (읽기 전용)</li><li><span>내 데이터</span>서버 없이, 내 PC에서 Google로 직접</li></ul></div><figure class="screen-panel"><div class="sync" role="img" aria-label="Tickit 메모와 Google Tasks 목록이 양방향으로 동기화되는 모습"><div class="mock-card" aria-hidden="true"><div class="sticker-head"><span>Tickit · 오늘 할 일</span></div><ul class="today-list"><li><i class="cb"></i><span>견적서 메일 회신</span></li><li class="done"><i class="cb"></i><span>배포 체크리스트</span></li></ul></div><div class="sync-arrows" aria-hidden="true">⇄<small>2분마다</small></div><div class="mock-card" aria-hidden="true"><div class="sticker-head"><span>Google Tasks · 오늘 할 일</span></div><ul class="today-list"><li><i class="cb"></i><span>견적서 메일 회신</span></li><li class="done"><i class="cb"></i><span>배포 체크리스트</span></li></ul></div></div><figcaption>어느 쪽에서 바꿔도 함께 바뀌어요.</figcaption></figure></div>
- <p class="image-note">Google 연동 시 데이터 처리 방식은 <a href="/tickit/privacy.html" style="text-decoration:underline">Tickit 개인정보처리방침</a>에서 확인하세요.</p>
-</section>
-<section class="capabilities wrap" aria-label="더 편리한 기능"><article><span aria-hidden="true" class="cap-icon">◷</span><h3>놓치지 않는 기한</h3><p>기한이 다가온 할 일은 알림으로 알려 주고, 오늘 모아보기에서 한 번에 확인할 수 있어요.</p></article><article><span aria-hidden="true" class="cap-icon">⇪</span><h3>백업과 복원</h3><p>모든 메모와 기록을 파일로 내보내고 다시 가져올 수 있어요. 지운 할 일은 휴지통에서 되살릴 수 있어요.</p></article><article><span aria-hidden="true" class="cap-icon">⌗</span><h3>작업표시줄에서 바로</h3><p>작업표시줄과 트레이 메뉴에서 새 메모, 메모 목록, 모든 메모 보이기·숨기기를 바로 실행하세요.</p></article></section>
-<section class="installation wrap" id="install" aria-labelledby="install-title"><div class="section-intro"><span class="small-label">03 / Ready when you are</span><h2 id="install-title">시작은 간단하게.</h2><p>Windows 10, 11에서 사용할 수 있습니다.<br>새 버전이 나오면 앱에서 알려 드려요.</p></div><ol class="steps"><li><span class="step-number">01</span><div><h3>다운로드하고, 설치하세요.</h3><p>Tickit-Setup 파일을 실행하면 설치가 끝나고 첫 메모가 바탕화면에 나타나요. Windows가 “PC 보호” 경고를 띄우면 ‘추가 정보 → 실행’을 눌러 주세요.</p></div></li><li><span class="step-number">02</span><div><h3>할 일을 적어 보세요.</h3><p>메모에 바로 입력하고 Enter로 다음 할 일을 이어 적으세요. 새 메모는 작업표시줄이나 트레이 메뉴에서 만들 수 있어요.</p></div></li><li><span class="step-number">03</span><div><h3>원하면 Google과 연결하세요.</h3><p>설정 → 연동에서 Google 계정을 연결하면 Google Tasks 동기화와 캘린더 일정 보기가 켜져요. 언제든 연결을 해제할 수 있어요.</p></div></li></ol></section>
-<section class="faq wrap" aria-labelledby="faq-title"><div><span class="small-label">Good to know</span><h2 id="faq-title">궁금할 수 있는 것들.</h2></div><div class="faq-items"><details><summary>무료로 사용할 수 있나요?</summary><p>네. 이 페이지의 Windows용 무료 다운로드 버튼에서 GitHub 공개 릴리스의 설치 파일을 받을 수 있습니다.</p></details><details><summary>내 할 일은 어디에 저장되나요?</summary><p>모든 메모와 기록은 내 PC에만 저장됩니다. Tickit에는 별도 서버가 없고, 사용 기록을 수집하지 않습니다. 백업 내보내기로 직접 파일을 보관할 수도 있어요.</p></details><details><summary>Google 계정을 연결하면 무엇을 읽나요?</summary><p>Google Tasks의 할 일 목록(동기화용)과 Google 캘린더 일정(읽기 전용, 표시용), 연결된 계정을 보여 주기 위한 이메일 주소만 사용합니다. 모든 통신은 내 PC와 Google 사이에서 직접 이루어집니다. 자세한 내용은 <a href="/tickit/privacy.html" style="text-decoration:underline">개인정보처리방침</a>을 확인하세요.</p></details><details><summary>설치할 때 Windows 경고가 떠요.</summary><p>Tickit은 코드 서명 인증서 없이 배포되기 때문에 Windows SmartScreen이 경고를 띄울 수 있습니다. ‘추가 정보 → 실행’을 누르면 정상적으로 설치됩니다.</p></details><details><summary>업데이트는 어떻게 하나요?</summary><p>새 버전이 나오면 앱이 알려 주고, 알림에서 바로 업데이트할 수 있습니다. GitHub 릴리스에서 설치 파일을 직접 받을 수도 있습니다.</p></details></div></section>
-<section class="faq wrap" id="english" lang="en" aria-labelledby="english-title"><div><span class="small-label">In English</span><h2 id="english-title">About Tickit.</h2></div><div class="faq-items"><details open><summary>What is Tickit?</summary><p>Tickit is a free to-do app for Windows 10 and 11, made by Yeom Hojoon. Each note floats on the desktop like a sticky note, so your tasks stay in sight. Checked tasks are kept as a history that you can review in a calendar with statistics, and a &ldquo;Today&rdquo; view collects everything due today. Tickit has no account system and no server: all notes and history are stored only on your PC.</p></details><details open><summary>How does Tickit use Google user data?</summary><p>Connecting a Google account is optional (Settings &rarr; Integrations). When you connect, Tickit asks for: <strong>Google Tasks</strong> (<code>auth/tasks</code>) to keep each note in two-way sync with a Google Tasks list, so the same to-dos are on your desktop and your phone; <strong>Google Calendar, read-only</strong> (<code>auth/calendar.readonly</code>) to show your events next to your to-dos in the Today view and the calendar window &mdash; Tickit never creates, edits or deletes events; and your <strong>email address</strong> (<code>openid</code>, <code>email</code>) only to show which account is connected.</p></details><details open><summary>Where does that data go?</summary><p>All requests go directly from your PC to Google. Your sign-in token is stored encrypted on your PC, and calendar events are not saved to disk. Google user data is never sent to us or anyone else, is not sold, and is not used for advertising or to train AI/ML models. Tickit&rsquo;s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></details><details open><summary>How do I disconnect?</summary><p>Choose &ldquo;Disconnect&rdquo; in Settings &rarr; Integrations; Tickit revokes its access token. You can also remove access at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Google Account permissions</a>. Read the full <a href="/tickit/privacy.html" style="text-decoration:underline">Privacy Policy</a> and <a href="/tickit/terms.html" style="text-decoration:underline">Terms of Service</a>.</p></details></div></section>
-<section class="download-section wrap" aria-labelledby="download-title"><img src="/tickit/images/icon.png" alt="" width="80" height="80" loading="lazy"><span class="small-label">Small tools. Better days.</span><h2 id="download-title">오늘 할 일,<br>Tickit에 붙여 두세요.</h2><a class="primary-action" href="https://github.com/duaghwns/Tickit-releases/releases/latest" data-download>Windows용 무료 다운로드 <span aria-hidden="true">↓</span></a><p class="download-note">무료 · Windows 10/11</p><div class="resource-links"><a href="https://github.com/duaghwns/Tickit-releases/releases/latest" target="_blank" rel="noopener noreferrer">릴리스 노트 ↗</a><a href="#english" lang="en">About Tickit (English)</a><a href="/tickit/privacy.html">Tickit 개인정보처리방침</a><a href="/tickit/terms.html">서비스 약관</a><a href="https://www.instagram.com/duaghwns/" target="_blank" rel="noopener noreferrer">문의 ↗</a></div></section>
+<body data-repo="Tickit-releases">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top solid" data-tone="paper">
+  <a class="brand" href="/" aria-label="염호준 홈">염호준</a>
+  <nav aria-label="메인 메뉴"><a href="/#programs">프로그램</a><a href="#features">기능</a><a href="#install">설치</a></nav>
+</header>
+
+<main id="main" style="--c:#d9dce3;--on:#17150c">
+  <section class="p-hero" data-tone="paper" aria-labelledby="hero-title">
+    <div class="p-copy">
+      <p class="p-name"><img src="/tickit/images/icon.png" alt="" width="44" height="44"><span>Tickit</span> <span class="ver" data-version>v0.10.1</span></p>
+      <h1 id="hero-title">할 일을 바탕화면 위에.</h1>
+      <p class="p-lead">창 뒤에 숨지 않는 할 일 메모. 체크한 일은 기록으로 쌓여, 내가 해 온 일을 돌아보게 해 줘요.</p>
+      <div class="p-acts"><a class="btn dots" href="https://github.com/duaghwns/Tickit-releases/releases/latest" data-asset="setup.*\.exe$">Windows용 받기</a><a class="more" href="https://github.com/duaghwns/Tickit-releases" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a></div>
+      <p class="p-req">무료 · Windows 10/11 · 데이터는 내 PC에만 저장</p>
+    </div>
+    <div class="p-scene" data-scene="tickit" aria-hidden="true"></div>
+  </section>
+
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-story" id="features" data-tone="dark" aria-labelledby="features-title">
+    <h2 class="p-h2" id="features-title">해야 할 일은, 눈앞에 두세요.</h2>
+    <div class="story">
+    <div class="step">
+      <figure class="plate"><div class="desk"><div class="note a"><div class="note-head"><span>오늘 할 일</span><span class="count">2/6</span></div><ul class="todo"><li><button type="button" aria-pressed="false"><i class="cb"></i><span>주간 회의 자료 정리</span></button><b class="star" aria-label="별표">★</b></li><li><button type="button" aria-pressed="false"><i class="cb"></i><span>디자인 리뷰 피드백 반영</span></button><em class="now">오늘</em></li><li class="kid"><button type="button" aria-pressed="false"><i class="cb"></i><span>아이콘 여백 맞추기</span></button></li><li><button type="button" aria-pressed="false"><i class="cb"></i><span>견적서 메일 회신</span></button><em>내일</em></li><li class="done"><button type="button" aria-pressed="true"><i class="cb"></i><span>배포 체크리스트 확인</span></button></li><li class="done"><button type="button" aria-pressed="true"><i class="cb"></i><span>점심 예약</span></button></li></ul></div><div class="note b"><div class="note-head"><span>장보기</span><span class="count">1/3</span></div><ul class="todo"><li><button type="button" aria-pressed="false"><i class="cb"></i><span>우유, 달걀</span></button></li><li><button type="button" aria-pressed="false"><i class="cb"></i><span>세탁 세제</span></button><em>매주</em></li><li class="done"><button type="button" aria-pressed="true"><i class="cb"></i><span>커피 원두</span></button></li></ul></div></div><figcaption>체크하거나, 메모 위쪽을 끌어 옮겨 보세요.</figcaption></figure>
+      <div class="step-copy">
+        <h3>가볍게 적고, 바로 체크.</h3>
+        <p>앱을 열어 찾아보는 대신, 바탕화면에 붙여 두세요. 할 일을 체크하면 완료 항목은 자연스럽게 아래로 내려가요. 중요한 일은 별표로 위에 고정하고, 큰 일은 하위 할 일로 나눌 수 있어요.</p>
+        <dl class="facts"><div><dt>기한 · 반복</dt><dd>오늘·내일·날짜 기한, 매일·매주 반복</dd></div><div><dt>정리</dt><dd>끌어서 순서 바꾸기, 여러 항목 함께 이동</dd></div><div><dt>템플릿</dt><dd>자주 쓰는 목록을 저장해 새 메모로</dd></div></dl>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="plate"><div class="mock" role="img" aria-label="여러 메모의 오늘 할 일과 Google 캘린더 일정을 한 곳에 모은 오늘 모아보기 화면 예시"><h4>오늘 모아보기</h4><p class="sub">12월 9일 수요일 · 할 일 3 · 일정 2</p><div aria-hidden="true"><p class="group">오늘 일정</p><ul class="todo"><li><i class="dot"></i><b class="time">10:00</b><span>팀 스탠드업</span></li><li><i class="dot" style="background:#f5a97c"></i><b class="time">14:00</b><span>디자인 리뷰</span></li></ul><p class="group">오늘까지</p><ul class="todo"><li><i class="cb"></i><span>디자인 리뷰 피드백 반영</span><b class="from">오늘 할 일</b></li><li><i class="cb"></i><span>월간 보고서 초안</span><b class="from">업무</b></li><li class="done"><i class="cb"></i><span>배포 체크리스트 확인</span><b class="from">오늘 할 일</b></li></ul></div></div></figure>
+      <div class="step-copy">
+        <h3>흩어진 오늘을, 한 곳에.</h3>
+        <p>여러 메모에 적어 둔 오늘 할 일과 Google 캘린더 일정을 오늘 모아보기에서 한 번에 확인하세요. 기한이 다가온 할 일은 알림으로 알려 줘요.</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="plate"><div class="mock" role="img" aria-label="최근 18주의 완료 기록을 색의 진하기로 보여 주는 히트맵과 요약 통계 예시"><h4>완료 기록</h4><p class="sub">최근 18주</p><div class="heat" aria-hidden="true"><i class="l1"></i><i></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i></i><i class="l1"></i><i></i><i class="l1"></i><i></i><i></i><i></i><i class="l1"></i><i></i><i></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i class="l3"></i><i class="l1"></i><i></i><i></i><i></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i></i><i></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i></i><i></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l4"></i><i class="l3"></i><i></i><i></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i></i><i></i><i class="l4"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i></i><i></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i></i><i class="l3"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l4"></i><i class="l1"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i></i><i></i></div><div class="stats" aria-hidden="true"><div><b>312</b><span>완료한 할 일</span></div><div><b>18</b><span>이번 주 완료</span></div><div><b>21</b><span>이번 주 새 할 일</span></div></div></div><figcaption>진할수록 그날 더 많이 해낸 날이에요.</figcaption></figure>
+      <div class="step-copy">
+        <h3>체크한 만큼, 남는 기록.</h3>
+        <p>완료한 할 일은 날짜별로 쌓여요. 캘린더에서 하루하루를 돌아보고, 통계와 주간 리포트로 흐름을 확인하세요.</p>
+        <p>쌓인 기록은 주간·월간 업무일지로 정리해 바로 붙여 넣을 수 있어요.</p>
+      </div>
+    </div>
+    <div class="step" id="google">
+      <figure class="plate"><div class="sync" role="img" aria-label="Tickit 메모와 Google Tasks 목록이 양방향으로 동기화되는 모습"><div class="mock" aria-hidden="true"><h4>Tickit</h4><p class="sub">오늘 할 일</p><ul class="todo"><li><i class="cb"></i><span>견적서 메일 회신</span></li><li class="done"><i class="cb"></i><span>배포 체크리스트</span></li></ul></div><p aria-hidden="true">2분마다</p><div class="mock" aria-hidden="true"><h4>Google Tasks</h4><p class="sub">오늘 할 일</p><ul class="todo"><li><i class="cb"></i><span>견적서 메일 회신</span></li><li class="done"><i class="cb"></i><span>배포 체크리스트</span></li></ul></div></div></figure>
+      <div class="step-copy">
+        <h3>휴대폰에서도, 같은 할 일.</h3>
+        <p>Google 계정을 연결하면 메모마다 같은 이름의 Google Tasks 목록이 만들어지고, 할 일 내용·완료·기한이 양쪽으로 반영돼요. 휴대폰의 Google Tasks 앱에서 체크해도 Tickit에 그대로 들어와요. 쓰지 않아도 되는 선택 기능이에요.</p>
+        <dl class="facts"><div><dt>Google Tasks</dt><dd>내용 · 완료 · 기한 양방향 동기화</dd></div><div><dt>Google 캘린더</dt><dd>오늘 모아보기·캘린더에 일정 표시 (읽기 전용)</dd></div><div><dt>내 데이터</dt><dd>서버 없이, 내 PC에서 Google로 직접</dd></div></dl>
+        <p class="small">Google 연동 시 데이터 처리 방식은 <a href="/tickit/privacy.html" style="text-decoration:underline">Tickit 개인정보처리방침</a>에서 확인하세요.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+  <canvas class="edge" data-from="dark" data-to="paper" aria-hidden="true"></canvas>
+
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">더 편리하게.</h2><p>이 페이지의 화면은 Tickit의 실제 화면을 단순화한 예시입니다.</p></div>
+    <dl class="list">
+      <div><dt>놓치지 않는 기한</dt><dd>기한이 다가온 할 일은 알림으로 알려 주고, 오늘 모아보기에서 한 번에 확인할 수 있어요.</dd></div>
+      <div><dt>백업과 복원</dt><dd>모든 메모와 기록을 파일로 내보내고 다시 가져올 수 있어요. 지운 할 일은 휴지통에서 되살릴 수 있어요.</dd></div>
+      <div><dt>작업표시줄에서 바로</dt><dd>작업표시줄과 트레이 메뉴에서 새 메모, 메모 목록, 모든 메모 보이기·숨기기를 바로 실행하세요.</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-sec" id="install" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">시작은 간단하게.</h2><p>Windows 10, 11에서 사용할 수 있습니다. 새 버전이 나오면 앱에서 알려 드려요.</p></div>
+    <ol class="list">
+      <li><h3>다운로드하고, 설치하세요.</h3><div><p>Tickit-Setup 파일을 실행하면 설치가 끝나고 첫 메모가 바탕화면에 나타나요. Windows가 “PC 보호” 경고를 띄우면 ‘추가 정보 → 실행’을 눌러 주세요.</p></div></li>
+      <li><h3>할 일을 적어 보세요.</h3><div><p>메모에 바로 입력하고 Enter로 다음 할 일을 이어 적으세요. 새 메모는 작업표시줄이나 트레이 메뉴에서 만들 수 있어요.</p></div></li>
+      <li><h3>원하면 Google과 연결하세요.</h3><div><p>설정 → 연동에서 Google 계정을 연결하면 Google Tasks 동기화와 캘린더 일정 보기가 켜져요. 언제든 연결을 해제할 수 있어요.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">궁금할 수 있는 것들.</h2></div>
+    <div class="faq">
+      <details><summary>무료로 사용할 수 있나요?</summary><p>네. 이 페이지의 Windows용 받기 버튼에서 GitHub 공개 릴리스의 설치 파일을 받을 수 있습니다.</p></details>
+      <details><summary>내 할 일은 어디에 저장되나요?</summary><p>모든 메모와 기록은 내 PC에만 저장됩니다. Tickit에는 별도 서버가 없고, 사용 기록을 수집하지 않습니다. 백업 내보내기로 직접 파일을 보관할 수도 있어요.</p></details>
+      <details><summary>Google 계정을 연결하면 무엇을 읽나요?</summary><p>Google Tasks의 할 일 목록(동기화용)과 Google 캘린더 일정(읽기 전용, 표시용), 연결된 계정을 보여 주기 위한 이메일 주소만 사용합니다. 모든 통신은 내 PC와 Google 사이에서 직접 이루어집니다. 자세한 내용은 <a href="/tickit/privacy.html">개인정보처리방침</a>을 확인하세요.</p></details>
+      <details><summary>설치할 때 Windows 경고가 떠요.</summary><p>Tickit은 코드 서명 인증서 없이 배포되기 때문에 Windows SmartScreen이 경고를 띄울 수 있습니다. ‘추가 정보 → 실행’을 누르면 정상적으로 설치됩니다.</p></details>
+      <details><summary>업데이트는 어떻게 하나요?</summary><p>새 버전이 나오면 앱이 알려 주고, 알림에서 바로 업데이트할 수 있습니다. GitHub 릴리스에서 설치 파일을 직접 받을 수도 있습니다.</p></details>
+    </div>
+  </section>
+
+  <section class="p-sec" id="english" lang="en" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">About Tickit.</h2></div>
+    <div class="faq">
+      <details open><summary>What is Tickit?</summary><p>Tickit is a free to-do app for Windows 10 and 11, made by Yeom Hojoon. Each note floats on the desktop like a sticky note, so your tasks stay in sight. Checked tasks are kept as a history that you can review in a calendar with statistics, and a &ldquo;Today&rdquo; view collects everything due today. Tickit has no account system and no server: all notes and history are stored only on your PC.</p></details>
+      <details open><summary>How does Tickit use Google user data?</summary><p>Connecting a Google account is optional (Settings &rarr; Integrations). When you connect, Tickit asks for: <strong>Google Tasks</strong> (<code>auth/tasks</code>) to keep each note in two-way sync with a Google Tasks list, so the same to-dos are on your desktop and your phone; <strong>Google Calendar, read-only</strong> (<code>auth/calendar.readonly</code>) to show your events next to your to-dos in the Today view and the calendar window &mdash; Tickit never creates, edits or deletes events; and your <strong>email address</strong> (<code>openid</code>, <code>email</code>) only to show which account is connected.</p></details>
+      <details open><summary>Where does that data go?</summary><p>All requests go directly from your PC to Google. Your sign-in token is stored encrypted on your PC, and calendar events are not saved to disk. Google user data is never sent to us or anyone else, is not sold, and is not used for advertising or to train AI/ML models. Tickit&rsquo;s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></details>
+      <details open><summary>How do I disconnect?</summary><p>Choose &ldquo;Disconnect&rdquo; in Settings &rarr; Integrations; Tickit revokes its access token. You can also remove access at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions</a>. Read the full <a href="/tickit/privacy.html">Privacy Policy</a> and <a href="/tickit/terms.html">Terms of Service</a>.</p></details>
+    </div>
+  </section>
+
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-get" data-tone="dark" aria-labelledby="get-title">
+    <h2 class="p-h2" id="get-title">오늘 할 일, Tickit에 붙여 두세요.</h2>
+    <div class="p-acts"><a class="btn dots" href="https://github.com/duaghwns/Tickit-releases/releases/latest" data-asset="setup.*\.exe$">Windows용 받기</a></div>
+    <p class="p-req">무료 · Windows 10/11 · 데이터는 내 PC에만 저장</p>
+    <p class="p-links"><a class="more" href="https://github.com/duaghwns/Tickit-releases/releases/latest" target="_blank" rel="noopener noreferrer">릴리스 노트</a><a class="more" href="#english" lang="en">About Tickit (English)</a><a class="more" href="/tickit/privacy.html">Tickit 개인정보처리방침</a><a class="more" href="/tickit/terms.html">서비스 약관</a><a class="more" href="https://www.instagram.com/duaghwns/" target="_blank" rel="noopener noreferrer">문의</a></p>
+  </section>
 </main>
-<footer class="site-footer wrap"><a class="brand" href="/"><span class="brand-dot" aria-hidden="true">yh.</span><span>Still making things.</span></a><div><span>© 2026 Yeom Hojoon</span><a href="/#programs">다른 프로그램</a><a href="/tickit/privacy.html">Tickit 개인정보처리방침</a><a href="/tickit/terms.html">서비스 약관</a></div></footer>
-<script>
-// Point the download buttons straight at the latest installer (falls back to the release page).
-fetch('https://api.github.com/repos/duaghwns/Tickit-releases/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(r=>r.ok?r.json():null).then(rel=>{const a=rel&&rel.assets&&rel.assets.find(x=>/setup.*\.exe$/i.test(x.name));if(!a)return;document.querySelectorAll('[data-download]').forEach(el=>{el.href=a.browser_download_url});}).catch(()=>{});
-</script>
-</body></html>
+
+<a class="next dots" href="/silnun/"><small>다음 프로그램</small><b>실눈</b><span>자리 비운 사이, 내 맥을 지켜보는 눈</span></a>
+<footer class="foot" data-tone="paper"><span>© <span id="copyright-year">2026</span> Yeom Hojoon</span><nav aria-label="하단 메뉴"><a href="/tickit/privacy.html">Tickit 개인정보처리방침</a><a href="/tickit/terms.html">서비스 약관</a></nav></footer>
+</body>
+</html>

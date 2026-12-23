@@ -1,50 +1,118 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-scenes="large">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SeedLog 시드로그 — 말하듯 쓰는 AI 가계부</title>
 <meta name="description" content="“어제 떡볶이 2천 원”처럼 말하듯 적으면 AI가 정리해 주는 가계부. 달력·리포트·자산·결제 일정, 가족과 함께 쓰는 가계부까지. iPhone·Android 앱 SeedLog.">
 <link rel="canonical" href="https://duaghwns.github.io/seedlog/">
-<meta property="og:type" content="website"><meta property="og:title" content="SeedLog — 말하듯 쓰는 AI 가계부"><meta property="og:description" content="말하듯 적으면 AI가 정리해 주는 가계부. iPhone·Android."><meta property="og:url" content="https://duaghwns.github.io/seedlog/"><meta property="og:image" content="https://duaghwns.github.io/seedlog/images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SeedLog 시드로그 — 말하듯 쓰는 AI 가계부">
+<meta property="og:description" content="말하듯 적으면 AI가 정리해 주는 가계부. iPhone·Android.">
+<meta property="og:url" content="https://duaghwns.github.io/seedlog/">
+<meta property="og:image" content="https://duaghwns.github.io/seedlog/images/icon.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/seedlog/images/icon.png"><link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/seedlog/seedlog.css">
+<link rel="icon" href="/seedlog/images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/program.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"SeedLog","alternateName":"시드로그","applicationCategory":"FinanceApplication","operatingSystem":"iOS 17+, Android 8+","url":"https://duaghwns.github.io/seedlog/","downloadUrl":"https://apps.apple.com/kr/app/id6759709539","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":"Yeom Hojoon"}}</script>
+<script defer src="/home-scenes.js"></script>
+<script defer src="/program.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">본문으로 건너뛰기</a>
-<header class="site-header wrap"><a class="brand" href="/" aria-label="Yeom Hojoon 홈"><span class="brand-dot" aria-hidden="true">yh.</span><span>Yeom Hojoon</span></a><nav aria-label="메인 메뉴"><a href="/#programs">모든 프로그램</a><a href="#features">기능</a><a href="/seedlog/support.html">고객 지원</a></nav></header>
-<main id="main">
-<section class="product-hero wrap" aria-labelledby="hero-title">
- <div class="hero-copy"><div class="product-identity"><img src="/seedlog/images/icon.png" alt="" width="60" height="60"><div><span class="small-label">Write it like you say it.</span><p>SeedLog 시드로그 <span class="platform-pill">iPhone · Android</span></p></div></div>
- <h1 id="hero-title">어려운 가계부는<br>이제 <em>그만.</em></h1>
- <p class="hero-description">“어제 떡볶이 2천 원, 점심 김밥 카드로 6천 원.”<br>말하듯 적으면 AI가 날짜·금액·카테고리·결제 수단을 정리해 줘요.</p>
- <div class="store-badges"><a class="primary-action" href="https://apps.apple.com/kr/app/id6759709539" target="_blank" rel="noopener noreferrer">App Store에서 받기 <span aria-hidden="true">↗</span></a><a class="primary-action soon" href="#android" aria-disabled="true">Google Play · 테스트 중</a></div>
- <p class="download-note">무료 · iOS 17 이상 · 가계부 데이터는 내 기기에 저장</p></div>
- <div class="hero-visual"><span class="visual-caption small-label">Your month at a glance.</span>
-  <img class="hero-art" src="/seedlog/images/hero.png" alt="SeedLog 달력·리포트·자산관리 화면과, “어제 떡볶이 2천 원, 점심 김밥 카드로 6천 원”을 AI가 두 건의 내역으로 정리한 예시" width="1000" height="1166">
-  <div class="visual-footer"><span>쓰는 즉시, 한눈에.</span><span aria-hidden="true">₩ ₩ ₩</span></div></div>
-</section>
-<div class="spec-strip wrap" aria-label="주요 기능"><span>말하듯 입력하는 AI 가계부</span><span>달력 · 리포트 · 예산</span><span>자산 · 카드 대금 · 결제 일정</span><span>가족과 함께 쓰는 가계부</span></div>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<section class="feature-section wrap" id="features" aria-labelledby="features-title">
- <div class="section-intro"><span class="small-label">01 / Just say it</span><h2 id="features-title">가계부는 적는 게<br>제일 귀찮으니까.</h2><p>금액 칸과 카테고리 목록을 찾아 누르는 대신, 평소 말하듯 한 줄로 적으세요.<br>여러 건을 이어 써도 AI가 나눠서 입력해요.</p></div>
- <div class="feature-layout"><div class="feature-copy"><span class="feature-number">01 — AI entry</span><h3>한 줄이면,<br>입력 끝.</h3><p>“점심 9000 커피 4500”처럼 적으면 두 건으로 나눠 날짜·금액·카테고리·결제 수단을 채워 줘요. 계산기 키패드로 직접 입력할 수도 있어요.</p><ul class="quiet-list"><li><span>자동 기록</span>월세·구독료 같은 고정비, 카드 할부는 매달 알아서</li><li><span>달력</span>날마다 쓴 돈과 들어온 돈, 날씨까지 한 화면에</li><li><span>위젯</span>홈 화면에서 이번 달 지출을 바로 확인</li></ul></div><figure class="screen-panel"><div class="shot-row"><img src="/seedlog/images/android-calendar.jpg" alt="달력 화면" loading="lazy"><img src="/seedlog/images/android-report.jpg" alt="리포트와 예산 화면" loading="lazy"><img src="/seedlog/images/android-schedule.jpg" alt="결제 일정 화면" loading="lazy"></div><figcaption>달력 · 리포트 · 결제 일정 (Android 화면)</figcaption></figure></div>
- <div class="feature-layout reverse"><div class="feature-copy"><span class="feature-number">02 — Assets &amp; reports</span><h3>흩어진 돈을,<br>한곳에.</h3><p>현금·은행·카드·적금·대출을 한 화면에서 관리해요. 내역을 적으면 잔액이 바뀌고, 카드 결제일에는 대금이 정산돼요.</p><p>리포트는 카테고리별 지출, 지난달과의 비교, 월 예산 진행률을 보여 주고, AI 월간 리포트가 이번 달 돈의 흐름과 소비 습관을 정리해 줘요.</p></div><figure class="screen-panel"><div class="shot-row"><img src="/seedlog/images/ios-2.jpg" alt="자산관리 화면" loading="lazy"><img src="/seedlog/images/ios-3.jpg" alt="리포트 화면" loading="lazy"><img src="/seedlog/images/ios-1.jpg" alt="달력 화면" loading="lazy"></div><figcaption>자산관리 · 리포트 · 달력 (iPhone 화면)</figcaption></figure></div>
- <p class="image-note">화면의 금액과 내역은 예시입니다.</p>
-</section>
+<header class="top solid" data-tone="paper">
+  <a class="brand" href="/" aria-label="염호준 홈">염호준</a>
+  <nav aria-label="메인 메뉴"><a href="/#programs">프로그램</a><a href="#features">기능</a><a href="/seedlog/support.html">고객 지원</a></nav>
+</header>
 
-<section class="feature-section wrap" id="together" aria-labelledby="together-title">
- <div class="section-intro"><span class="small-label">02 / Better together</span><h2 id="together-title">가족·연인과,<br>같은 가계부.</h2><p>계정은 선택이에요. 로그인하면 여러 기기에서 같은 가계부를 쓰고,<br>초대 코드로 다른 사람과 함께 쓸 수 있어요.</p></div>
- <div class="feature-layout"><div class="feature-copy"><span class="feature-number">03 — Sync &amp; share</span><h3>iPhone에서 적고,<br>Android에서 봐요.</h3><p>Apple 또는 Google로 로그인하면 가계부와 위시리스트가 SeedLog 서버를 통해 동기화돼요. 함께 쓰는 가계부에서는 누가 적은 내역인지 표시되고, 새 내역이 들어오면 알림을 받을 수 있어요.</p><ul class="quiet-list"><li><span>초대</span>48시간 동안 한 번 쓸 수 있는 초대 코드·링크</li><li><span>역할</span>함께 쓰기 · 보기만, 최대 10명</li><li><span>내 정보</span>이메일·이름은 서버에 저장하지 않아요</li></ul></div><figure class="screen-panel"><div class="mock-card" role="img" aria-label="함께 쓰는 가계부의 멤버 목록 예시"><h4>우리집 가계부</h4><div class="mock-sub">멤버 3명 · 초대 코드로 참여</div><ul class="today-list" aria-hidden="true"><li><i class="ev-dot"></i><span>호준</span><span class="from">소유자</span></li><li><i class="ev-dot" style="background:#7cc79a"></i><span>지은</span><span class="from">함께 쓰기</span></li><li><i class="ev-dot" style="background:#b9c7bd"></i><span>엄마</span><span class="from">보기만</span></li></ul></div><figcaption>함께 쓰는 사람과 역할을 한눈에.</figcaption></figure></div>
-</section>
+<main id="main" style="--c:#23b36b;--on:#06301c">
+  <section class="p-hero" data-tone="paper" aria-labelledby="hero-title">
+    <div class="p-copy">
+      <p class="p-name"><img src="/seedlog/images/icon.png" alt="" width="44" height="44"><span>SeedLog 시드로그</span> <span class="ver">v1.2.2</span></p>
+      <h1 id="hero-title">어려운 가계부는 이제 그만.</h1>
+      <p class="p-lead">“어제 떡볶이 2천 원, 점심 김밥 카드로 6천 원.” 말하듯 적으면 AI가 날짜·금액·카테고리·결제 수단을 정리해 줘요.</p>
+      <div class="p-acts"><a class="btn dots" href="https://apps.apple.com/kr/app/id6759709539" target="_blank" rel="noopener noreferrer">App Store에서 받기</a><a class="more" href="#android">Android 앱은 언제 나오나요?</a></div>
+      <p class="p-req">무료 · iOS 17 이상 · Android는 테스트 중 · 가계부 데이터는 내 기기에 저장</p>
+    </div>
+    <div class="p-scene" data-scene="seedlog" aria-hidden="true"></div>
+  </section>
 
-<section class="capabilities wrap" aria-label="더 편리한 기능"><article><span aria-hidden="true" class="cap-icon">◷</span><h3>결제 일정</h3><p>고정비·카드 대금·대출 상환·적금 납입을 모아 보고, 다음 월급날까지 자유롭게 쓸 수 있는 돈을 계산해 줘요.</p></article><article><span aria-hidden="true" class="cap-icon">⇪</span><h3>내보내기와 가져오기</h3><p>모든 기록을 엑셀(.xlsx)·CSV로 내보내고 다시 가져올 수 있어요. 가계부를 여러 개로 나눠 쓸 수도 있어요.</p></article><article><span aria-hidden="true" class="cap-icon">♡</span><h3>위시리스트</h3><p>갖고 싶은 것을 모으고, 조금씩 모은 돈을 기록해 목표까지 얼마 남았는지 확인하세요.</p></article></section>
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-story" id="features" data-tone="dark" aria-labelledby="features-title">
+    <h2 class="p-h2" id="features-title">가계부는 적는 게 제일 귀찮으니까.</h2>
+    <div class="story">
+    <div class="step">
+      <figure class="plate"><div class="phones"><img src="/seedlog/images/android-calendar.jpg" alt="달력 화면" width="450" height="1000" loading="lazy" decoding="async"><img src="/seedlog/images/android-report.jpg" alt="리포트와 예산 화면" width="450" height="1000" loading="lazy" decoding="async"><img src="/seedlog/images/android-schedule.jpg" alt="결제 일정 화면" width="450" height="1000" loading="lazy" decoding="async"></div><figcaption>Android 화면. 금액과 내역은 예시입니다.</figcaption></figure>
+      <div class="step-copy">
+        <h3>한 줄이면, 입력 끝.</h3>
+        <p>금액 칸과 카테고리 목록을 찾아 누르는 대신, 평소 말하듯 한 줄로 적으세요. “점심 9000 커피 4500”처럼 이어 써도 두 건으로 나눠 날짜·금액·카테고리·결제 수단을 채워 줘요. 계산기 키패드로 직접 입력할 수도 있어요.</p>
+        <dl class="facts"><div><dt>자동 기록</dt><dd>월세·구독료 같은 고정비, 카드 할부는 매달 알아서</dd></div><div><dt>달력</dt><dd>날마다 쓴 돈과 들어온 돈, 날씨까지 한 화면에</dd></div><div><dt>위젯</dt><dd>홈 화면에서 이번 달 지출을 바로 확인</dd></div></dl>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="plate"><div class="phones"><img src="/seedlog/images/ios-2.jpg" alt="자산관리 화면" width="416" height="900" loading="lazy" decoding="async"><img src="/seedlog/images/ios-3.jpg" alt="리포트 화면" width="416" height="900" loading="lazy" decoding="async"><img src="/seedlog/images/ios-1.jpg" alt="달력 화면" width="416" height="900" loading="lazy" decoding="async"></div><figcaption>iPhone 화면. 금액과 내역은 예시입니다.</figcaption></figure>
+      <div class="step-copy">
+        <h3>흩어진 돈을, 한곳에.</h3>
+        <p>현금·은행·카드·적금·대출을 한 화면에서 관리해요. 내역을 적으면 잔액이 바뀌고, 카드 결제일에는 대금이 정산돼요.</p>
+        <p>리포트는 카테고리별 지출, 지난달과의 비교, 월 예산 진행률을 보여 주고, AI 월간 리포트가 이번 달 돈의 흐름과 소비 습관을 정리해 줘요.</p>
+      </div>
+    </div>
+    <div class="step" id="together">
+      <figure class="plate"><div class="mock" role="img" aria-label="함께 쓰는 가계부의 멤버 목록 예시: 호준 소유자, 지은 함께 쓰기, 엄마 보기만"><h4>우리집 가계부</h4><p class="sub">멤버 3명 · 초대 코드로 참여</p><ul class="todo" aria-hidden="true"><li><i class="dot"></i><span>호준</span><b class="from">소유자</b></li><li><i class="dot" style="background:#23b36b"></i><span>지은</span><b class="from">함께 쓰기</b></li><li><i class="dot" style="background:#b9c7bd"></i><span>엄마</span><b class="from">보기만</b></li></ul></div></figure>
+      <div class="step-copy">
+        <h3>iPhone에서 적고, Android에서 봐요.</h3>
+        <p>계정은 선택이에요. Apple 또는 Google로 로그인하면 가계부와 위시리스트가 SeedLog 서버를 통해 동기화되고, 초대 코드로 가족이나 연인과 같은 가계부를 쓸 수 있어요. 누가 적은 내역인지 표시되고, 새 내역이 들어오면 알림을 받을 수 있어요.</p>
+        <dl class="facts"><div><dt>초대</dt><dd>48시간 동안 한 번 쓸 수 있는 초대 코드·링크</dd></div><div><dt>역할</dt><dd>함께 쓰기 · 보기만, 최대 10명</dd></div><div><dt>내 정보</dt><dd>이메일·이름은 서버에 저장하지 않아요</dd></div></dl>
+      </div>
+    </div>
+    </div>
+  </section>
+  <canvas class="edge" data-from="dark" data-to="paper" aria-hidden="true"></canvas>
 
-<section class="faq wrap" aria-labelledby="faq-title"><div><span class="small-label">Good to know</span><h2 id="faq-title">궁금할 수 있는 것들.</h2></div><div class="faq-items"><details><summary>무료인가요?</summary><p>기본 가계부 기능은 무료예요. AI 입력·AI 월간 리포트·연간 리포트·달력 날씨·예산 초과 알림·홈 위젯·가계부 나누기·함께 쓰기 초대는 SeedLog 프리미엄(월 2,900원 / 연 29,000원) 기능이고, 처음 7일은 무료로 체험할 수 있어요. 계정 동기화와, 초대받은 가계부에 참여하는 것은 무료예요.</p></details><details><summary>내 가계부는 어디에 저장되나요?</summary><p>기본으로 내 기기에만 저장돼요. iPhone에서 iCloud 동기화를 켜면 내 iCloud에, 계정 동기화를 켜면 SeedLog 서버에도 저장돼요. 자세한 내용은 <a href="/seedlog/privacy.html" style="text-decoration:underline">개인정보처리방침</a>을 확인하세요.</p></details><details><summary>로그인해야 하나요?</summary><p>아니요. 로그인하지 않아도 모든 가계부 기능을 쓸 수 있어요. 여러 기기에서 같은 가계부를 쓰거나 다른 사람과 함께 쓸 때만 Apple 또는 Google 계정으로 로그인하면 돼요.</p></details><details><summary>계정을 삭제하려면?</summary><p>앱의 설정 → 계정 → 계정 삭제에서 바로 삭제할 수 있어요. 앱이 없다면 <a href="https://seedlog-sync-api.seedlog.workers.dev/account/delete" style="text-decoration:underline">계정 삭제 안내</a>를 확인하세요.</p></details><details id="android"><summary>Android 앱은 언제 나오나요?</summary><p>지금 Google Play에서 비공개 테스트 중이에요. 정식 출시되면 이 페이지에 Google Play 링크를 걸어 둘게요.</p></details></div></section>
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">더 편리하게.</h2></div>
+    <dl class="list">
+      <div><dt>결제 일정</dt><dd>고정비·카드 대금·대출 상환·적금 납입을 모아 보고, 다음 월급날까지 자유롭게 쓸 수 있는 돈을 계산해 줘요.</dd></div>
+      <div><dt>내보내기와 가져오기</dt><dd>모든 기록을 엑셀(.xlsx)·CSV로 내보내고 다시 가져올 수 있어요. 가계부를 여러 개로 나눠 쓸 수도 있어요.</dd></div>
+      <div><dt>위시리스트</dt><dd>갖고 싶은 것을 모으고, 조금씩 모은 돈을 기록해 목표까지 얼마 남았는지 확인하세요.</dd></div>
+    </dl>
+  </section>
 
-<section class="faq wrap" id="english" lang="en" aria-labelledby="english-title"><div><span class="small-label">In English</span><h2 id="english-title">About SeedLog.</h2></div><div class="faq-items"><details open><summary>What is SeedLog?</summary><p>SeedLog is a budgeting app for iPhone and Android, made by Yeom Hojoon. Type a transaction the way you would say it, and AI fills in the date, amount, category and payment account. It includes a calendar view, reports and budgets, accounts and card bills, a payment schedule, a wishlist and widgets. Your ledger is stored on your device by default.</p></details><details open><summary>How does SeedLog use Google user data?</summary><p>Signing in with Google is optional and only available in the Android app. SeedLog requests only the basic <code>openid</code>, <code>email</code> and <code>profile</code> scopes. SeedLog's server verifies the Google ID token and keeps only the Google account's unique identifier, to recognize the same account on your devices. Your email address and name are not stored. SeedLog does not access any other Google data, does not sell or share Google user data, and does not use it for advertising or to train AI/ML models. SeedLog's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></details><details open><summary>How do I delete my account?</summary><p>In the app, go to Settings &rarr; Account &rarr; Delete account. Without the app, see the <a href="https://seedlog-sync-api.seedlog.workers.dev/account/delete" style="text-decoration:underline">account deletion page</a>. Read the full <a href="/seedlog/privacy.html" style="text-decoration:underline">Privacy Policy</a>.</p></details></div></section>
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">궁금할 수 있는 것들.</h2></div>
+    <div class="faq">
+      <details><summary>무료인가요?</summary><p>기본 가계부 기능은 무료예요. AI 입력·AI 월간 리포트·연간 리포트·달력 날씨·예산 초과 알림·홈 위젯·가계부 나누기·함께 쓰기 초대는 SeedLog 프리미엄(월 2,900원 / 연 29,000원) 기능이고, 처음 7일은 무료로 체험할 수 있어요. 계정 동기화와, 초대받은 가계부에 참여하는 것은 무료예요.</p></details>
+      <details><summary>내 가계부는 어디에 저장되나요?</summary><p>기본으로 내 기기에만 저장돼요. iPhone에서 iCloud 동기화를 켜면 내 iCloud에, 계정 동기화를 켜면 SeedLog 서버에도 저장돼요. 자세한 내용은 <a href="/seedlog/privacy.html">개인정보처리방침</a>을 확인하세요.</p></details>
+      <details><summary>로그인해야 하나요?</summary><p>아니요. 로그인하지 않아도 모든 가계부 기능을 쓸 수 있어요. 여러 기기에서 같은 가계부를 쓰거나 다른 사람과 함께 쓸 때만 Apple 또는 Google 계정으로 로그인하면 돼요.</p></details>
+      <details><summary>계정을 삭제하려면?</summary><p>앱의 설정 → 계정 → 계정 삭제에서 바로 삭제할 수 있어요. 앱이 없다면 <a href="https://seedlog-sync-api.seedlog.workers.dev/account/delete">계정 삭제 안내</a>를 확인하세요.</p></details>
+      <details id="android"><summary>Android 앱은 언제 나오나요?</summary><p>지금 Google Play에서 비공개 테스트 중이에요. 정식 출시되면 이 페이지에 Google Play 링크를 걸어 둘게요.</p></details>
+    </div>
+  </section>
 
-<section class="download-section wrap" aria-labelledby="download-title"><img src="/seedlog/images/icon.png" alt="" width="80" height="80" loading="lazy"><span class="small-label">Small records. Better days.</span><h2 id="download-title">오늘 쓴 돈,<br>한 줄로 적어 두세요.</h2><a class="primary-action" href="https://apps.apple.com/kr/app/id6759709539" target="_blank" rel="noopener noreferrer">App Store에서 받기 <span aria-hidden="true">↗</span></a><p class="download-note">무료 · iOS 17 이상 · Android는 테스트 중</p><div class="resource-links"><a href="/seedlog/support.html">고객 지원</a><a href="#english" lang="en">About SeedLog (English)</a><a href="/seedlog/privacy.html">SeedLog 개인정보처리방침</a><a href="https://seedlog-sync-api.seedlog.workers.dev/account/delete">계정 삭제 안내</a></div></section>
+  <section class="p-sec" id="english" lang="en" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">About SeedLog.</h2></div>
+    <div class="faq">
+      <details open><summary>What is SeedLog?</summary><p>SeedLog is a budgeting app for iPhone and Android, made by Yeom Hojoon. Type a transaction the way you would say it, and AI fills in the date, amount, category and payment account. It includes a calendar view, reports and budgets, accounts and card bills, a payment schedule, a wishlist and widgets. Your ledger is stored on your device by default.</p></details>
+      <details open><summary>How does SeedLog use Google user data?</summary><p>Signing in with Google is optional and only available in the Android app. SeedLog requests only the basic <code>openid</code>, <code>email</code> and <code>profile</code> scopes. SeedLog's server verifies the Google ID token and keeps only the Google account's unique identifier, to recognize the same account on your devices. Your email address and name are not stored. SeedLog does not access any other Google data, does not sell or share Google user data, and does not use it for advertising or to train AI/ML models. SeedLog's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p></details>
+      <details open><summary>How do I delete my account?</summary><p>In the app, go to Settings &rarr; Account &rarr; Delete account. Without the app, see the <a href="https://seedlog-sync-api.seedlog.workers.dev/account/delete">account deletion page</a>. Read the full <a href="/seedlog/privacy.html">Privacy Policy</a>.</p></details>
+    </div>
+  </section>
+
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-get" data-tone="dark" aria-labelledby="get-title">
+    <h2 class="p-h2" id="get-title">오늘 쓴 돈, 한&nbsp;줄로 적어&nbsp;두세요.</h2>
+    <div class="p-acts"><a class="btn dots" href="https://apps.apple.com/kr/app/id6759709539" target="_blank" rel="noopener noreferrer">App Store에서 받기</a></div>
+    <p class="p-req">무료 · iOS 17 이상 · Android는 테스트 중 · 가계부 데이터는 내 기기에 저장</p>
+    <p class="p-links"><a class="more" href="/seedlog/support.html">고객 지원</a><a class="more" href="#english" lang="en">About SeedLog (English)</a><a class="more" href="/seedlog/privacy.html">SeedLog 개인정보처리방침</a><a class="more" href="https://seedlog-sync-api.seedlog.workers.dev/account/delete">계정 삭제 안내</a></p>
+  </section>
 </main>
-<footer class="site-footer wrap"><a class="brand" href="/"><span class="brand-dot" aria-hidden="true">yh.</span><span>Still making things.</span></a><div><span>© 2026 Yeom Hojoon</span><a href="/#programs">다른 프로그램</a><a href="/seedlog/privacy.html">SeedLog 개인정보처리방침</a><a href="/seedlog/support.html">고객 지원</a></div></footer>
-</body></html>
+
+<a class="next dots" href="/hancut/"><small>다음 프로그램</small><b>한컷 데스크톱</b><span>수많은 사진에서, 가장 좋은 한 컷</span></a>
+<footer class="foot" data-tone="paper"><span>© <span id="copyright-year">2026</span> Yeom Hojoon</span><nav aria-label="하단 메뉴"><a href="/seedlog/privacy.html">SeedLog 개인정보처리방침</a><a href="/seedlog/support.html">고객 지원</a></nav></footer>
+</body>
+</html>

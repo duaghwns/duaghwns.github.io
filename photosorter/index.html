@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko" data-scenes="large">
+<head>
+<meta charset="utf-8">
+<script>{const u=navigator.userAgent,p=/iPhone|iPad|Android/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1;if(!p)document.documentElement.dataset.os=/Windows/.test(u)?'win':/Mac/.test(u)?'mac':''}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PhotoFolderSorter — 촬영 폴더를 정돈하는 한 가지 방법.</title>
+<meta name="description" content="사진과 동영상 폴더를 날짜·확장자별로 정리하고, 고객 셀렉과 비교해 RAW를 추출하고, 파일 이름을 한 번에 바꾸는 macOS·Windows 앱 PhotoFolderSorter.">
+<link rel="canonical" href="https://duaghwns.github.io/photosorter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PhotoFolderSorter — 촬영 폴더를 정돈하는 한 가지 방법.">
+<meta property="og:description" content="날짜·확장자별 정리, 고객 셀렉 비교와 RAW 추출, 일괄 이름 변경. macOS·Windows.">
+<meta property="og:url" content="https://duaghwns.github.io/photosorter/">
+<meta property="og:image" content="https://duaghwns.github.io/assets/portfolio/photosorter.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/portfolio/photosorter.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/program.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PhotoFolderSorter","applicationCategory":"PhotographyApplication","operatingSystem":"macOS 13 or later, Windows 10, Windows 11","url":"https://duaghwns.github.io/photosorter/","downloadUrl":"https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest","author":{"@type":"Person","name":"Yeom Hojoon"}}</script>
+<script defer src="/home-scenes.js"></script>
+<script defer src="/program.js"></script>
+</head>
+<body data-repo="PhotoFolderSorter-Releases">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top solid" data-tone="paper">
+  <a class="brand" href="/" aria-label="염호준 홈">염호준</a>
+  <nav aria-label="메인 메뉴"><a href="/#programs">프로그램</a><a href="#features">기능</a><a href="#install">설치</a></nav>
+</header>
+
+<main id="main" style="--c:#1f6bff">
+  <section class="p-hero" data-tone="paper" aria-labelledby="hero-title">
+    <div class="p-copy">
+      <p class="p-name"><img src="/assets/portfolio/photosorter.png" alt="" width="44" height="44"><span>PhotoFolderSorter</span> <span class="ver" data-version>v1.0.3</span></p>
+      <h1 id="hero-title">촬영 폴더를 정돈하는 한 가지 방법.</h1>
+      <p class="p-lead">촬영이 끝나면 늘 하던 일을 한곳에서 합니다. 날짜와 확장자로 나누고, 고객이 고른 사진의 RAW를 찾고, 이름을 한 번에 바꿉니다.</p>
+      <div class="p-acts"><a class="btn dots" data-for="mac" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-macOS-universal.zip" data-asset="macos.*\.zip$">Mac용 받기</a><a class="btn dots" data-for="win" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-Windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="win" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-Windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="mac" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-macOS-universal.zip" data-asset="macos.*\.zip$">Mac용 받기</a></div>
+      <p class="p-req">macOS 13 이상(Apple Silicon·Intel) · Windows 10/11 64비트</p>
+    </div>
+    <div class="p-scene" data-scene="photosorter" aria-hidden="true"></div>
+  </section>
+
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-story" id="features" data-tone="dark" aria-labelledby="features-title">
+    <h2 class="p-h2" id="features-title">촬영 뒤의 잡일을 줄입니다.</h2>
+    <div class="story">
+    <div class="step">
+      <figure class="plate"><div class="lab"><div class="lab-bar" role="group" aria-label="정리 기준"><button type="button" aria-pressed="true">정리 전</button><button type="button" aria-pressed="false">확장자별</button><button type="button" aria-pressed="false">날짜별</button><button type="button" aria-pressed="false">확장자 > 날짜</button><button type="button" aria-pressed="false">날짜 > 확장자</button></div><div class="tree"></div></div><figcaption>기준을 눌러 보세요.</figcaption></figure>
+      <div class="step-copy">
+        <h3>기준만 고르면, 폴더가 나뉩니다.</h3>
+        <p>확장자와 날짜를 기준으로 폴더를 만들어 옮깁니다. 둘을 함께 쓸 때는 어느 쪽을 먼저 나눌지도 정할 수 있습니다. 실행하기 전에 어디로 옮겨지는지 미리 보여 줍니다.</p>
+        <dl class="facts"><div><dt>날짜 단위</dt><dd>연도 · 월 · 일</dd></div><div><dt>동영상</dt><dd>가로 · 세로 · 정사각형으로 나누기</dd></div><div><dt>되돌리기</dt><dd>마지막 정리를 원래대로</dd></div></dl>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="plate"><div class="lab"><h4>고객 셀렉</h4><div class="pick"><button type="button" aria-pressed="true" aria-label="예시 사진 1 고르기"><img src="/assets/home/sheet/frame-11.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="예시 사진 2 고르기"><img src="/assets/home/sheet/frame-17.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="true" aria-label="예시 사진 3 고르기"><img src="/assets/home/sheet/frame-05.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="예시 사진 4 고르기"><img src="/assets/home/sheet/frame-23.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="예시 사진 5 고르기"><img src="/assets/home/sheet/frame-09.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="true" aria-label="예시 사진 6 고르기"><img src="/assets/home/sheet/frame-38.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="예시 사진 7 고르기"><img src="/assets/home/sheet/frame-33.webp" alt="" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="예시 사진 8 고르기"><img src="/assets/home/sheet/frame-27.webp" alt="" loading="lazy"></button></div><h4>원본 폴더</h4><div class="raws"><span class="file">4021.CR3</span><span class="file">4028.CR3</span><span class="file">4035.CR3</span><span class="file">4042.CR3</span><span class="file">4049.CR3</span><span class="file">4056.CR3</span><span class="file">4063.CR3</span><span class="file">4070.CR3</span></div><h4 class="raw-count" role="status">RAW 3장을 새 폴더로 복사</h4></div><figcaption>사진을 눌러 골라 보세요.</figcaption></figure>
+      <div class="step-copy">
+        <h3>고객이 고른 JPG로, RAW를 찾습니다.</h3>
+        <p>원본 폴더와 고객 셀렉 폴더를 비교해, 고른 사진의 RAW만 새 폴더로 복사합니다. 파일 이름이 바뀌었으면 촬영 시각과 카메라 같은 EXIF 정보로 한 번 더 찾습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="plate"><div class="lab"><div class="fields"><label>찾기<input value="IMG_" autocomplete="off" spellcheck="false"></label><label>바꾸기<input value="제주_" autocomplete="off" spellcheck="false"></label></div><div class="lab-bar"><button type="button" aria-pressed="true">촬영일 접두사</button><button type="button" aria-pressed="false">확장자 소문자</button></div><ul class="names"></ul></div><figcaption>글자를 바꿔 보세요.</figcaption></figure>
+      <div class="step-copy">
+        <h3>이름은 한 번에.</h3>
+        <p>찾기와 바꾸기, 접두사와 접미사, 순번, 촬영일로 규칙을 만들면 폴더 전체의 이름을 한 번에 바꿉니다. 이름이 겹치면 번호를 붙이고, 마지막 변경은 되돌릴 수 있습니다.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+  <canvas class="edge" data-from="dark" data-to="paper" aria-hidden="true"></canvas>
+
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">안심하고 정리하도록.</h2><p>이 페이지의 화면은 동작을 보여 주기 위한 예시이고, 실제 앱 화면과 다릅니다.</p></div>
+    <dl class="list">
+      <div><dt>중복 파일 검사</dt><dd>파일 크기와 SHA-256 해시로 내용이 완전히 같은 파일만 찾습니다. 지우기 전에 얼마나 비울 수 있는지 보여 줍니다.</dd></div>
+      <div><dt>이름이 겹치면</dt><dd>덮어쓰지 않고 번호를 붙여 구분합니다.</dd></div>
+      <div><dt>지울 때는 휴지통으로</dt><dd>영구 삭제하지 않고 운영체제의 휴지통으로 옮깁니다.</dd></div>
+      <div><dt>내 컴퓨터에서만</dt><dd>사진과 동영상은 내 컴퓨터에서만 처리합니다. 파일이나 메타데이터를 외부 서버로 보내지 않습니다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-sec" id="install" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">설치하기.</h2><p>코드 서명이 없는 앱이라 처음 실행할 때 운영체제가 한 번 확인합니다.</p></div>
+    <ul class="list plain">
+      <li><h3>Mac</h3><div><p>ZIP의 압축을 풀고 <strong>PhotoFolderSorter.app</strong>을 응용 프로그램 폴더로 옮기세요. 경고가 표시되면 앱을 Control-클릭한 뒤 <strong>열기</strong>를 선택하세요.</p></div></li>
+      <li><h3>Windows</h3><div><p>ZIP의 압축을 풀고 <strong>PhotoFolderSorter.exe</strong>를 실행하세요. .NET을 따로 설치할 필요가 없습니다. SmartScreen 안내가 표시되면 <strong>추가 정보 → 실행</strong>을 선택하세요.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">궁금할 수 있는 것들.</h2></div>
+    <div class="faq">
+      <details><summary>원본이 사라질까 걱정돼요.</summary><p>실행하기 전에 옮겨질 위치를 미리 볼 수 있고, 마지막 정리와 이름 변경은 되돌릴 수 있습니다. 중요한 폴더는 먼저 백업해 두는 것을 권장합니다.</p></details>
+      <details><summary>RAW와 JPG가 섞여 있어도 되나요?</summary><p>네. 비교할 때는 확장자를 뺀 파일 이름으로 짝을 찾고, 복사할 때 RAW 파일만 가져올지 모든 이미지를 가져올지 고를 수 있습니다.</p></details>
+    </div>
+  </section>
+
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-get" data-tone="dark" aria-labelledby="get-title">
+    <h2 class="p-h2" id="get-title">다음 촬영 폴더는, 바로 정리하세요.</h2>
+    <div class="p-acts"><a class="btn dots" data-for="mac" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-macOS-universal.zip" data-asset="macos.*\.zip$">Mac용 받기</a><a class="btn dots" data-for="win" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-Windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="win" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-Windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="mac" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest/download/PhotoFolderSorter-macOS-universal.zip" data-asset="macos.*\.zip$">Mac용 받기</a></div>
+    <p class="p-req">macOS 13 이상(Apple Silicon·Intel) · Windows 10/11 64비트</p>
+    <p class="p-links"><a class="more" href="https://github.com/duaghwns/PhotoFolderSorter-Releases/releases/latest" target="_blank" rel="noopener noreferrer">릴리스 노트</a><a class="more" href="https://github.com/duaghwns/PhotoFolderSorter-Releases" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a></p>
+  </section>
+</main>
+
+<a class="next dots" href="/neatline/"><small>다음 프로그램</small><b>Neatline</b><span>내 맥을 한눈에, 파일을 제자리에</span></a>
+<footer class="foot" data-tone="paper"><span>© <span id="copyright-year">2026</span> Yeom Hojoon</span><nav aria-label="하단 메뉴"><a href="/privacy.html">개인정보처리방침</a></nav></footer>
+</body>
+</html>

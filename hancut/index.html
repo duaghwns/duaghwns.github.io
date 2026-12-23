@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko" data-scenes="large">
+<head>
+<meta charset="utf-8">
+<script>{const u=navigator.userAgent,p=/iPhone|iPad|Android/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1;if(!p)document.documentElement.dataset.os=/Windows/.test(u)?'win':/Mac/.test(u)?'mac':''}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>한컷 데스크톱 — 수많은 사진에서, 가장 좋은 한 컷.</title>
+<meta name="description" content="비슷한 RAW·JPG 사진을 장면별로 묶고 장면마다 베스트 컷을 추천하는 Mac·Windows용 셀렉 앱 한컷(Hancut). 셀렉 결과는 XMP 별점으로 라이트룸과 캡처원에 이어집니다.">
+<link rel="canonical" href="https://duaghwns.github.io/hancut/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한컷 데스크톱 — 수많은 사진에서, 가장 좋은 한 컷.">
+<meta property="og:description" content="비슷한 장면은 알아서 묶고, 장면마다 가장 좋은 한 컷만. RAW·JPG 셀렉 앱.">
+<meta property="og:url" content="https://duaghwns.github.io/hancut/">
+<meta property="og:image" content="https://duaghwns.github.io/hancut/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/portfolio/hancut.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/program.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hancut","alternateName":"한컷","applicationCategory":"PhotographyApplication","operatingSystem":"macOS 12 or later (Apple Silicon), Windows 10, Windows 11","url":"https://duaghwns.github.io/hancut/","downloadUrl":"https://github.com/duaghwns/hancut-releases/releases","author":{"@type":"Person","name":"Yeom Hojoon"}}</script>
+<script defer src="/home-scenes.js"></script>
+<script defer src="/program.js"></script>
+</head>
+<body data-repo="hancut-releases">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top solid" data-tone="paper">
+  <a class="brand" href="/" aria-label="염호준 홈">염호준</a>
+  <nav aria-label="메인 메뉴"><a href="/#programs">프로그램</a><a href="#features">기능</a><a href="#install">설치</a></nav>
+</header>
+
+<main id="main" style="--c:#0d0d0d">
+  <section class="p-hero" data-tone="paper" aria-labelledby="hero-title">
+    <div class="p-copy">
+      <p class="p-name"><img src="/assets/portfolio/hancut.png" alt="" width="44" height="44"><span>한컷</span> <span class="ver" data-for="mac" data-version>v0.1.16</span><span class="ver win-ver" data-win-version>v0.1.10</span></p>
+      <nav class="kinds" aria-label="한컷 고르기"><a href="/hancut/" aria-current="page">Mac · Windows</a><a href="/hancut/mobile/">iPhone · iPad</a></nav>
+      <h1 id="hero-title">수많은 사진에서, 가장 좋은 한 컷.</h1>
+      <p class="p-lead">비슷한 장면은 알아서 묶고, 장면마다 가장 좋은 한 컷만 건지는 RAW·JPG 셀렉 앱입니다. 인물과 행사 사진을 기준으로 고릅니다.</p>
+      <div class="p-acts"><a class="btn dots" data-for="mac" href="https://github.com/duaghwns/hancut-releases/releases/latest/download/Hancut-macos-arm64.zip" data-asset="macos.*\.zip$">Mac용 받기</a><a class="btn dots" data-for="win" href="https://github.com/duaghwns/hancut-releases/releases/download/v0.1.10/Hancut-windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="win" href="https://github.com/duaghwns/hancut-releases/releases/download/v0.1.10/Hancut-windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="mac" href="https://github.com/duaghwns/hancut-releases/releases/latest/download/Hancut-macos-arm64.zip" data-asset="macos.*\.zip$">Mac용 받기</a></div>
+      <p class="p-req"><span data-for="mac">Mac: macOS 12 이상 · Apple Silicon</span><span data-for="win">Windows: 10/11 64비트 · <b data-win-version style="font-weight:400">v0.1.10</b></span>첫 분석 때 AI 모델 약 600MB를 한 번 내려받습니다.</p>
+    </div>
+    <div class="p-scene" data-scene="hancut" aria-hidden="true"></div>
+  </section>
+
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-story" id="features" data-tone="dark" aria-labelledby="features-title">
+    <h2 class="p-h2" id="features-title">셀렉은 짧게, 고민은 한 번만.</h2>
+    <div class="story">
+    <div class="step">
+      <figure class="plate wide" style="--c:#7d8c45;--x:-24%"><button class="zoomable" type="button" aria-label="화면 크게 보기: 왼쪽에 장면 목록, 가운데에 큰 사진과 같은 장면의 컷들, 오른쪽에 점수가 보이는 한컷 화면"><img src="/hancut/images/scene.webp" alt="왼쪽에 장면 목록, 가운데에 큰 사진과 같은 장면의 컷들, 오른쪽에 점수가 보이는 한컷 화면" width="2000" height="1175" loading="lazy" decoding="async"></button></figure>
+      <div class="step-copy">
+        <h3>비슷한 컷은 한 장면으로.</h3>
+        <p>촬영 시각과 AI 이미지 유사도로 연사와 같은 포즈 컷을 한 장면으로 묶습니다. 장면마다 초점, 눈 뜸, 미소, 정면, 노출을 보고 1등을 골라 둡니다.</p>
+        <dl class="facts"><div><dt>묶음 크기</dt><dd>슬라이더로 크게 묶거나 잘게 나누기</dd></div><div><dt>바로 열기</dt><dd>분석 결과를 저장해 두어, 다시 열 때 기다리지 않습니다</dd></div></dl>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="plate wide" style="--c:#c9b26b;--x:0%"><button class="zoomable" type="button" aria-label="화면 크게 보기: 같은 장면의 사진 두 장을 나란히 놓고 비교하는 한컷 화면"><img src="/hancut/images/compare.webp" alt="같은 장면의 사진 두 장을 나란히 놓고 비교하는 한컷 화면" width="2000" height="1175" loading="lazy" decoding="async"></button></figure>
+      <div class="step-copy">
+        <h3>두 장씩 놓고, 남길 쪽만.</h3>
+        <p>2장 비교를 켜면 같은 장면의 사진을 촬영 순서대로 두 장씩 보여 줍니다. 고르지 않은 사진 자리에 다음 사진이 들어오고, 끝까지 남은 한 장이 선택됩니다.</p>
+        <dl class="facts"><div><dt>← →</dt><dd>남길 쪽 고르기</dd></div><div><dt>↑ ↓</dt><dd>둘 다 남기기 · 둘 다 제외</dd></div><div><dt>Z</dt><dd>두 장을 같은 자리로 함께 확대</dd></div></dl>
+      </div>
+    </div>
+    <div class="step">
+      <figure class="plate wide" style="--c:#4d7d92;--x:-20%"><button class="zoomable" type="button" aria-label="화면 크게 보기: 흔들린 사진 여섯 장만 모아 보여 주는 한컷의 필터 화면"><img src="/hancut/images/filter.webp" alt="흔들린 사진 여섯 장만 모아 보여 주는 한컷의 필터 화면" width="2000" height="1175" loading="lazy" decoding="async"></button></figure>
+      <div class="step-copy">
+        <h3>흔들린 사진만 모아서 한 번에.</h3>
+        <p>카메라에 기록된 AF 위치를 원본 해상도로 확인하고, 아웃포커싱이 아니라 정말 흔들린 사진만 골라냅니다. 눈 감음과 노출 문제도 따로 모아 볼 수 있습니다.</p>
+        <p>⌘A로 모두 고른 뒤 X로 제외하거나 ⌫로 휴지통에 보내면 끝입니다. ⌘Z로 되돌릴 수 있습니다.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+  <canvas class="edge" data-from="dark" data-to="paper" aria-hidden="true"></canvas>
+
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">고른 뒤에도 그대로.</h2><p>이 페이지의 화면은 한컷 v0.1.16에 제 포트폴리오 사진을 넣고 찍은 것입니다. 비슷한 컷과 흔들린 컷은 예시로 만들었습니다.<span data-win-old> Windows용은 지금 v0.1.10이라, 2장 비교의 ‘둘 다 제외’처럼 그 뒤에 더한 기능은 아직 없습니다.</span></p></div>
+    <dl class="list">
+      <div><dt>별점으로 내보내기</dt><dd>RAW 옆 XMP 파일에 별점을 기록합니다. 라이트룸과 캡처원에서 그대로 인식합니다.</dd></div>
+      <div><dt>키보드만으로</dt><dd>선택(Space), 제외(X), 별점(1–5), 휴지통(⌫), 되돌리기(⌘Z)를 손을 떼지 않고 할 수 있습니다. Windows에서는 ⌘ 대신 Ctrl, ⌫ 대신 Delete를 누르세요.</dd></div>
+      <div><dt>촬영 폴더마다 프로젝트</dt><dd>어디까지 봤는지 폴더별로 저장해, 언제든 이어서 고릅니다.</dd></div>
+      <div><dt>지원 형식</dt><dd>CR3, CR2, NEF, ARW, RAF, ORF, RW2, DNG 등 주요 RAW와 JPG. AF 위치는 Canon을 실제 사진으로 검증했고, Nikon·Sony·Fujifilm은 지원하지만 아직 실제 파일로 검증하지 못했습니다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="p-sec" id="install" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">설치하기.</h2><p>Mac은 셋 중 편한 방법 하나를 고르세요. M1 이상이 필요합니다. Windows는 64비트 10과 11에서 실행됩니다.</p><div class="kinds" role="group" aria-label="운영체제 고르기"><button type="button" data-pick="mac">Mac</button><button type="button" data-pick="win">Windows</button></div><p hidden></p></div>
+    <div>
+    <div data-for="mac"><h3 class="os-name">Mac</h3>
+    <ol class="list">
+      <li><h3>Homebrew로 설치</h3><div><p>촬영 정보를 읽는 exiftool까지 함께 설치됩니다. 첫 줄은 처음 한 번만 실행하세요.</p><div class="cmd"><code>brew trust duaghwns/tap
+brew install --cask duaghwns/tap/hancut</code><button type="button">복사</button></div></div></li>
+      <li><h3>또는 한 줄로</h3><div><p>터미널에 붙여 넣으면 앱과 exiftool을 함께 설치합니다.</p><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/duaghwns/hancut-releases/main/install.sh | bash</code><button type="button">복사</button></div></div></li>
+      <li><h3>또는 직접 받기</h3><div><p>Hancut-macos-arm64.zip의 압축을 풀고 Hancut.app을 응용 프로그램 폴더로 옮기세요. Apple 공증을 받지 않은 앱이라 처음 한 번은 앱을 우클릭한 뒤 <strong>열기</strong>를 눌러야 합니다.</p></div></li>
+    </ol>
+    </div>
+    <div data-for="win"><h3 class="os-name">Windows</h3>
+    <ol class="list">
+      <li><h3>내려받아 압축 풀기</h3><div><p>Hancut-windows-x64.zip의 압축을 풀고, 나온 Hancut 폴더를 원하는 곳에 두세요. 촬영 정보를 읽는 exiftool도 함께 들어 있습니다.</p></div></li>
+      <li><h3>Hancut.exe 실행</h3><div><p>따로 설치할 것은 없습니다. SmartScreen 안내가 뜨면 <strong>추가 정보 → 실행</strong>을 누르세요.</p></div></li>
+    </ol>
+    </div>
+    </div>
+  </section>
+
+  <section class="p-sec" data-tone="paper">
+    <div class="p-side"><h2 class="p-h2">궁금할 수 있는 것들.</h2></div>
+    <div class="faq">
+      <details><summary>원본 사진이 바뀌나요?</summary><p>내보내기 전까지 촬영 폴더에는 아무것도 쓰지 않습니다. 직접 휴지통으로 보낸 사진만 옮겨지고, 되돌리기로 다시 가져올 수 있습니다.</p></details>
+      <details><summary>처음 분석이 오래 걸려요.</summary><p>처음 한 번은 AI 모델(약 600MB)을 내려받습니다. 그다음부터는 받아 둔 모델을 쓰고, 한 번 분석한 폴더는 바로 열립니다.</p></details>
+      <details><summary>업데이트는 어떻게 하나요?</summary><p>앱을 실행하면 새 버전을 확인하고, 창에서 지금 업데이트를 누르면 됩니다. Homebrew로 설치했다면 <code>brew upgrade --cask hancut</code>으로도 할 수 있습니다.</p></details>
+      <details><summary>휴대폰 사진도 고를 수 있나요?</summary><p>아이폰과 아이패드의 사진 보관함은 <a href="/hancut/mobile/">한컷 모바일</a>로 고르세요. 데스크톱은 컴퓨터에 있는 촬영 폴더를, 모바일은 사진 앱의 보관함을 다룹니다. 두 앱의 셀렉 결과는 서로 이어지지 않습니다.</p></details>
+      <details><summary>지우려면 어떻게 하나요?</summary><p>Mac에서 Homebrew로 설치했다면 <code>brew uninstall --cask --zap hancut</code>을 실행하세요. 직접 설치했다면 앱을 휴지통으로 옮기고, 분석 기록까지 지우려면 <code>~/Library/Caches/Hancut</code>과 <code>~/Library/Application Support/Hancut</code> 폴더를 지우세요. Windows에서는 Hancut 폴더와 <code>%LOCALAPPDATA%\Hancut</code> 폴더를 지우면 됩니다.</p></details>
+    </div>
+  </section>
+
+  <canvas class="edge" data-from="paper" data-to="dark" aria-hidden="true"></canvas>
+  <section class="p-get" data-tone="dark" aria-labelledby="get-title">
+    <h2 class="p-h2" id="get-title">오늘 찍은 사진에서, 한 컷만.</h2>
+    <div class="p-acts"><a class="btn dots" data-for="mac" href="https://github.com/duaghwns/hancut-releases/releases/latest/download/Hancut-macos-arm64.zip" data-asset="macos.*\.zip$">Mac용 받기</a><a class="btn dots" data-for="win" href="https://github.com/duaghwns/hancut-releases/releases/download/v0.1.10/Hancut-windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="win" href="https://github.com/duaghwns/hancut-releases/releases/download/v0.1.10/Hancut-windows-x64.zip" data-asset="windows.*\.zip$">Windows용 받기</a><a class="more" data-other="mac" href="https://github.com/duaghwns/hancut-releases/releases/latest/download/Hancut-macos-arm64.zip" data-asset="macos.*\.zip$">Mac용 받기</a></div>
+    <p class="p-req"><span data-for="mac">Mac: macOS 12 이상 · Apple Silicon</span><span data-for="win">Windows: 10/11 64비트 · <b data-win-version style="font-weight:400">v0.1.10</b></span>첫 분석 때 AI 모델 약 600MB를 한 번 내려받습니다.</p>
+    <p class="p-links"><a class="more" href="/hancut/mobile/">iPhone · iPad용 보기</a><a class="more" href="https://github.com/duaghwns/hancut-releases/releases" target="_blank" rel="noopener noreferrer">릴리스 노트</a><a class="more" href="https://github.com/duaghwns/hancut-releases" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a></p>
+  </section>
+</main>
+
+<a class="next dots" href="/hancut/mobile/"><small>다음 프로그램</small><b>한컷 모바일</b><span>좋은 한 장을, 밀어서 고르세요</span></a>
+<footer class="foot" data-tone="paper"><span>© <span id="copyright-year">2026</span> Yeom Hojoon</span><nav aria-label="하단 메뉴"><a href="/privacy.html">개인정보처리방침</a></nav></footer>
+</body>
+</html>
