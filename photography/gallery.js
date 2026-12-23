@@ -71,7 +71,6 @@
     for (const s of slides) { const on = s.at === i; s.el.tabIndex = on ? 0 : -1; s.el.classList.toggle('is-center', on); s.el.setAttribute('aria-hidden', String(!on)); s.el.setAttribute('aria-label', on ? `사진 ${two(k)} 크게 보기` : ''); s.img.alt = on ? `염호준 사진 작업 ${two(k)}` : ''; }
     followFocus();
     for (const item of grid.children) item.setAttribute('aria-current', String(Number(item.dataset.index) === k));
-    $('original-link').href = frames[k].full || frames[k].src;
   }
 
   function followFocus() { // 초점이 지나간 사진에 남지 않고 가운데 사진을 따라가게 한다
@@ -196,7 +195,7 @@
   $('index-open').addEventListener('click', () => { show(indexDialog); grid.querySelector('[aria-current=true]')?.focus(); });
   for (let i = 0; i < TOTAL; i++) {
     const item = document.createElement('button'), im = new Image(), no = document.createElement('span'); item.className = 'index-item'; item.dataset.index = String(i); item.setAttribute('aria-label', `사진 ${two(i)} 보기`);
-    im.src = frames[i].src; im.alt = ''; im.loading = 'lazy'; im.width = 250; im.height = 170; no.textContent = two(i); item.append(im, no);
+    im.src = frames[i].src; im.alt = ''; im.draggable = false; im.loading = 'lazy'; im.width = 250; im.height = 170; no.textContent = two(i); item.append(im, no);
     item.addEventListener('click', () => { indexDialog.close(); let by = i - mod(target); if (by > TOTAL / 2) by -= TOTAL; if (by < -TOTAL / 2) by += TOTAL; go(by); }); grid.append(item);
   }
   document.addEventListener('keydown', e => {
@@ -205,7 +204,11 @@
     else if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); setPlaying(!playing); }
   });
 
+  const PHOTO_AREA = '#stage .slide, #photo-dialog #lightbox-view, #index-dialog .index-item'; // 사진 영역에서만 우클릭·끌어다 저장을 막는다
+  document.addEventListener('contextmenu', e => { if (e.target.closest?.(PHOTO_AREA)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest?.(PHOTO_AREA)) e.preventDefault(); });
+
   $('year').textContent = new Date().getFullYear();
   new ResizeObserver(measure).observe(stage); measure();
-  fetch('/assets/portfolio/photography/frames.json').then(r => r.ok ? r.json() : []).then(data => { data.forEach((d, i) => { if (frames[i] && d.full) frames[i].full = new URL(d.full, location.href).href; }); $('original-link').href = frames[mod(target)].full || frames[mod(target)].src; if (resting) settled(); }).catch(() => {});
+  fetch('/assets/portfolio/photography/frames.json').then(r => r.ok ? r.json() : []).then(data => { data.forEach((d, i) => { if (frames[i] && d.full) frames[i].full = new URL(d.full, location.href).href; }); if (resting) settled(); }).catch(() => {});
 })();

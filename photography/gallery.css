@@ -35,7 +35,8 @@ main{padding:0 0 18px}
 .lightbox-toolbar button:last-child{min-height:44px;font-size:13px}
 .lightbox-view{position:relative;flex:1;min-height:0;touch-action:pan-y pinch-zoom}
 .lightbox-view:focus,.lightbox-view:focus-visible{outline:none}
-.lightbox-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none}
+.lightbox-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide,.slide img,.lightbox-view,.lightbox-view img,.index-item,.index-item img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .photo-dialog::backdrop{transition:opacity .3s}
 .photo-dialog.closing{background:transparent}
 .photo-dialog.closing::backdrop{opacity:0}
