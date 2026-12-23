@@ -72,7 +72,20 @@ class UI {
         }
 
         this.currentConversation = conversation;
+        this.openChat();
         this.renderMessages(conversation);
+    }
+
+    // 좁은 화면에서는 목록과 대화를 한 번에 하나씩 보여 준다. 휴대폰의 뒤로 가기로도 목록에 돌아온다
+    openChat() {
+        const main = document.getElementById('mainContent');
+        if (main.classList.contains('chat-open') || !matchMedia('(max-width: 768px)').matches) return;
+        main.classList.add('chat-open');
+        history.pushState({ chat: true }, '');
+    }
+
+    closeChat() {
+        document.getElementById('mainContent').classList.remove('chat-open');
     }
 
     // 메시지 렌더링

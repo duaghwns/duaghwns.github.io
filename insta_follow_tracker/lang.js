@@ -1,48 +1,48 @@
 const guideContent = {
   ko: `<p>✔️ <strong>팔로워, 팔로잉 JSON 파일 다운로드 방법</strong></p>
   <ul>
-    <li>1️⃣ 인스타그램 PC버전 로그인 후 <a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">계정센터</a> 접속</li>
-    <li>2️⃣ 내 정보 및 권한 → 내 정보 다운로드</li>
-    <li>3️⃣ 상단에 <strong>정보 다운로드 또는 전송</strong> → 계정 선택 후 다음</li>
-    <li>4️⃣ 일부 정보 → <strong>팔로워 및 팔로잉</strong> 체크 → <strong>기기에 다운로드</strong></li>
-    <li>5️⃣ <strong>전체 기간</strong> + 형식 <strong>JSON</strong> + 품질 <strong>낮음</strong> → 요청 제출</li>
-    <li>6️⃣ 이메일 수신 후 다운로드 (소요시간 다름)</li>
+    <li>1️⃣ 인스타그램 PC버전 로그인 후 더 보기 → 설정 → <a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">Meta 계정(계정 센터)</a> 접속</li>
+    <li>2️⃣ 내 정보 및 권한 → <strong>내 정보 내보내기</strong></li>
+    <li>3️⃣ <strong>내보내기 만들기</strong> → 계정 선택 후 다음 → <strong>기기로 내보내기</strong></li>
+    <li>4️⃣ 내보낼 정보에서 <strong>팔로워 및 팔로잉</strong>만 체크</li>
+    <li>5️⃣ <strong>전체 기간</strong> + 형식 <strong>JSON</strong> + 품질 <strong>낮음</strong> → <strong>내보내기 시작</strong></li>
+    <li>6️⃣ 이메일 수신 후 4일 안에 다운로드 (소요시간 다름)</li>
     <li>7️⃣ 다운로드된 zip 파일 업로드<br>👉 <strong>(과거 zip은 이전에 다운 받아놓았던 기준이 될 zip 파일)</strong></li>
     <li>8️⃣ 현재 zip 업로드 시 아래 분석 결과 자동 표시됨</li>
     <li>9️⃣ 언팔로우 목록에는 계정 상태가 표시돼요. ⚠️ 비활성·탈퇴 추정 계정은 링크를 눌러도 '페이지를 찾을 수 없음'으로 나올 수 있으니, 상태 버튼으로 <strong>✅ 언팔 (계정 활성)</strong>만 골라 보세요.</li>
   </ul>`,
   en: `<p>✔️ <strong>How to download follower/following JSON files</strong></p>
   <ul>
-    <li>1️⃣ Log in to Instagram PC version, go to <a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">Accounts Center</a></li>
-    <li>2️⃣ Go to 'Your information & permissions' → 'Download your information'</li>
-    <li>3️⃣ Top: 'Download or transfer your information' → Select account, Next</li>
-    <li>4️⃣ 'Some information' → <strong>Followers & Following</strong> → <strong>Download to device</strong></li>
-    <li>5️⃣ <strong>All time</strong> + Format <strong>JSON</strong> + Quality <strong>Low</strong> → Submit request</li>
-    <li>6️⃣ Download via email (may take time)</li>
+    <li>1️⃣ Log in to Instagram on a computer, then More → Settings → <a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">Accounts Center</a></li>
+    <li>2️⃣ Your information and permissions → <strong>Export your information</strong></li>
+    <li>3️⃣ <strong>Create export</strong> → Select account, Next → <strong>Export to device</strong></li>
+    <li>4️⃣ Choose only <strong>Followers and following</strong></li>
+    <li>5️⃣ <strong>All time</strong> + Format <strong>JSON</strong> + Quality <strong>Low</strong> → <strong>Start export</strong></li>
+    <li>6️⃣ Download via email within 4 days (preparing may take time)</li>
     <li>7️⃣ Upload downloaded zip file<br>👉 <strong>(Past zip = previous reference backup)</strong></li>
     <li>8️⃣ Upload current zip to auto-analyze below</li>
     <li>9️⃣ The unfollow list shows each account's status. ⚠️ Likely-deactivated accounts may open as 'Page not found', so use the status buttons to show only <strong>✅ Unfollowed (active)</strong>.</li>
   </ul>`,
   ja: `<p>✔️ <strong>フォロワー・フォローJSONファイルのダウンロード方法</strong></p>
   <ul>
-    <li>1️⃣ InstagramのPC版にログインし、<a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">アカウントセンター</a>へ</li>
-    <li>2️⃣ 情報と権限 → 情報をダウンロード</li>
-    <li>3️⃣ 上部「情報をダウンロードまたは転送」→ アカウント選択し「次へ」</li>
-    <li>4️⃣ 一部の情報 → <strong>フォロワーとフォロー中</strong> → <strong>デバイスにダウンロード</strong></li>
-    <li>5️⃣ <strong>全期間</strong>＋フォーマット<strong>JSON</strong>＋品質<strong>低</strong>→リクエスト送信</li>
-    <li>6️⃣ メール受信後ダウンロード(時間かかる場合あり)</li>
+    <li>1️⃣ InstagramのPC版にログインし、その他 → 設定 → <a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">Metaアカウント(アカウントセンター)</a>へ</li>
+    <li>2️⃣ あなたの情報とアクセス許可 → <strong>あなたの情報をエクスポート</strong></li>
+    <li>3️⃣ <strong>エクスポートを作成</strong> → アカウントを選択し「次へ」→ <strong>デバイスにエクスポート</strong></li>
+    <li>4️⃣ <strong>フォロワーとフォロー中</strong>だけを選択</li>
+    <li>5️⃣ <strong>全期間</strong>＋フォーマット<strong>JSON</strong>＋画質<strong>低</strong>→<strong>エクスポートを開始</strong></li>
+    <li>6️⃣ メール受信後4日以内にダウンロード(準備に時間がかかる場合あり)</li>
     <li>7️⃣ ダウンロードしたzipをアップロード<br>👉 <strong>(過去zipはバックアップ用)</strong></li>
     <li>8️⃣ 現在のzipをアップロードし、下部で自動分析</li>
     <li>9️⃣ アンフォロー一覧にはアカウントの状態が表示されます。⚠️ 無効化の可能性があるアカウントは「ページが見つかりません」と表示されることがあるため、状態ボタンで<strong>✅ アンフォロー (有効)</strong>だけを絞り込めます。</li>
   </ul>`,
   zh: `<p>✔️ <strong>下载粉丝/关注者JSON文件的方法</strong></p>
   <ul>
-    <li>1️⃣ 登录Instagram电脑版，进入<a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">账户中心</a></li>
-    <li>2️⃣ 进入“你的信息和权限”→“下载你的信息”</li>
-    <li>3️⃣ 顶部“下载或转移你的信息”→ 选择账号，下一步</li>
-    <li>4️⃣ 选择部分信息 → <strong>粉丝和关注</strong> → <strong>下载到设备</strong></li>
-    <li>5️⃣ <strong>所有时间</strong>＋格式<strong>JSON</strong>＋质量<strong>低</strong>→提交请求</li>
-    <li>6️⃣ 邮件收到后下载（可能需等待）</li>
+    <li>1️⃣ 登录Instagram电脑版，更多 → 设置 → <a href="https://accountscenter.instagram.com/?entry_point=app_settings" target="_blank">账户中心</a></li>
+    <li>2️⃣ 你的信息和权限 → <strong>导出你的信息</strong></li>
+    <li>3️⃣ <strong>创建导出数据</strong> → 选择账号，下一步 → <strong>导出到设备</strong></li>
+    <li>4️⃣ 只勾选<strong>粉丝和关注</strong></li>
+    <li>5️⃣ <strong>所有时间</strong>＋格式<strong>JSON</strong>＋质量<strong>低</strong>→<strong>开始导出</strong></li>
+    <li>6️⃣ 收到邮件后4天内下载（准备可能需要时间）</li>
     <li>7️⃣ 上传已下载的zip文件<br>👉 <strong>（过去的zip是之前备份）</strong></li>
     <li>8️⃣ 上传当前zip，自动分析并展示结果</li>
     <li>9️⃣ 取关列表会显示账号状态。⚠️ 疑似停用的账号点开可能显示“找不到页面”，可用状态按钮只查看<strong>✅ 取关 (账号正常)</strong>。</li>

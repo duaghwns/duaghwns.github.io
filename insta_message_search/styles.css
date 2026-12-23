@@ -450,24 +450,55 @@ body {
     background: #555;
 }
 
-/* 반응형 디자인 */
+.back-btn {
+    display: none;
+}
+
+/* 반응형 디자인: 좁은 화면에서는 목록을 먼저 보여 주고, 대화방을 누르면 대화로 바꾼다 */
 @media (max-width: 768px) {
-    .main-content {
-        grid-template-columns: 1fr;
+    .container {
+        padding: 12px;
     }
 
-    .sidebar {
+    .header {
+        margin: 12px 0 18px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .main-content {
+        grid-template-columns: minmax(0, 1fr);
+        height: calc(100vh - 96px);
+        height: calc(100dvh - 96px);
+        min-height: 460px;
+    }
+
+    .main-content .chat-area,
+    .main-content.chat-open .sidebar {
         display: none;
     }
 
-    .sidebar.mobile-show {
+    .main-content.chat-open .chat-area {
         display: flex;
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 100;
-        border-radius: 0;
+    }
+
+    .back-btn {
+        display: block;
+        min-height: 44px;
+        margin: -8px 0 4px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #4f5fc4;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    /* 16px보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
+    .search-input {
+        font-size: 16px;
     }
 }

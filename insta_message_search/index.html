@@ -48,6 +48,7 @@
 
             <main class="chat-area">
                 <div class="chat-header">
+                    <button type="button" id="backToList" class="back-btn">← 대화 목록</button>
                     <h2 id="chatTitle">대화를 선택하세요</h2>
                     <div class="message-search">
                         <input type="text" id="messageSearch" class="search-input" placeholder="메시지 검색...">
@@ -77,18 +78,18 @@
         <h2>Instagram 메시지 검색기란?</h2>
         <p>
             인스타그램 앱에서는 오래된 DM을 찾으려면 대화방을 한참 위로 스크롤해야 하고, 대화방 안에서 키워드로 검색하는 기능도 제한적입니다.
-            이 도구는 인스타그램이 공식으로 제공하는 "내 정보 다운로드" 파일을 열어, 모든 대화방을 목록으로 정리하고 메시지 내용을 키워드로 찾을 수 있게 해 줍니다.
+            이 도구는 인스타그램이 공식으로 제공하는 "내 정보 내보내기" 파일을 열어, 모든 대화방을 목록으로 정리하고 메시지 내용을 키워드로 찾을 수 있게 해 줍니다.
             예전에 받은 주소, 약속 날짜, 공유받은 링크처럼 다시 찾고 싶은 내용을 빠르게 확인할 때 유용합니다.
         </p>
 
         <h2>사용 방법</h2>
         <ol>
-            <li>인스타그램 <strong>계정 센터 → 내 정보 및 권한 → 내 정보 다운로드</strong>에서 <strong>일부 정보 → 메시지</strong>를 선택합니다.</li>
-            <li>형식은 반드시 <strong>JSON</strong>, 기간은 찾고 싶은 시점이 포함되도록(가능하면 <strong>전체 기간</strong>) 선택해 요청합니다.</li>
+            <li>인스타그램 <strong>설정 → Meta 계정(계정 센터) → 내 정보 및 권한 → 내 정보 내보내기 → 내보내기 만들기</strong>에서 <strong>기기로 내보내기</strong>를 고르고, 정보는 <strong>메시지</strong>만 선택합니다.</li>
+            <li>형식은 반드시 <strong>JSON</strong>, 기간은 찾고 싶은 시점이 포함되도록(가능하면 <strong>전체 기간</strong>) 선택하고 <strong>내보내기 시작</strong>을 누릅니다.</li>
             <li>이메일로 받은 링크에서 ZIP 파일을 내려받은 뒤, 압축을 풀지 않은 채로 위 업로드 영역에 끌어다 놓습니다.</li>
-            <li>왼쪽 대화 목록에서 대화방을 고르고, 위쪽 검색창에 키워드를 입력합니다. ↑ ↓ 버튼으로 일치하는 메시지 사이를 이동할 수 있습니다.</li>
+            <li>대화 목록에서 대화방을 고르고, 위쪽 검색창에 키워드를 입력합니다. ↑ ↓ 버튼으로 일치하는 메시지 사이를 이동할 수 있습니다.</li>
         </ol>
-        <p>자세한 다운로드 순서와 파일 구조는 <a href="/guides/instagram-data-download.html">인스타그램 내 정보 다운로드 방법 총정리</a>에 정리해 두었습니다.</p>
+        <p>자세한 다운로드 순서와 파일 구조는 <a href="/guides/instagram-data-download.html">인스타그램 내 정보 내보내기(다운로드) 방법 총정리</a>에 정리해 두었습니다.</p>
 
         <h2>주요 기능</h2>
         <ul>
@@ -127,7 +128,7 @@
         <div class="sc-related">
             <strong>함께 보면 좋은 글</strong>
             <ul>
-                <li><a href="/guides/instagram-data-download.html">인스타그램 내 정보 다운로드 방법 총정리</a></li>
+                <li><a href="/guides/instagram-data-download.html">인스타그램 내 정보 내보내기(다운로드) 방법 총정리</a></li>
                 <li><a href="/insta_follow_tracker/">Insta Follow Tracker — 언팔로우·맞팔 확인 도구</a></li>
             </ul>
         </div>

@@ -47,6 +47,10 @@ class App {
             }
         });
 
+        // 휴대폰: 대화에서 목록으로 돌아가기
+        document.getElementById('backToList').addEventListener('click', () => history.back());
+        window.addEventListener('popstate', () => ui.closeChat());
+
         // 정렬 버튼
         document.getElementById('sortByName').addEventListener('click', () => {
             this.setSortMode('name');
@@ -96,15 +100,13 @@ class App {
             }
 
             this.allConversations = conversations;
+            // 내 이름을 먼저 알아내야 목록에 상대 이름만 나온다 (가장 많이 나온 sender_name 사용)
+            this.detectCurrentUser();
             this.applyCurrentSort();
             this.renderConversations();
 
             ui.showLoading(false);
             ui.showMainContent(true);
-
-            // 사용자 이름 자동 감지 (첫 대화에서 가장 많이 나온 sender_name 사용)
-            this.detectCurrentUser();
-
         } catch (error) {
             console.error('Error:', error);
             alert('파일 처리 중 오류가 발생했습니다: ' + error.message);
