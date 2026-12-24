@@ -108,6 +108,8 @@ ol { list-style: none; }
 .p-get .btn { --fill: var(--dark); color: var(--ink); background-color: var(--glow); border-color: var(--glow); }
 .p-get .p-req { color: var(--glow-2); }
 .p-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 18px; }
+.p-coffee { margin-top: 22px; font-size: 15px; color: var(--glow-2); }
+.p-coffee a { display: inline-flex; align-items: center; min-height: 44px; color: var(--glow); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 @media (hover: hover) { .p-get .btn.dots:hover { color: var(--glow); } }
 .next { --fill: var(--ink); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px clamp(16px, 2.4vw, 36px); padding: clamp(22px, 3vw, 44px) var(--pad); background-color: var(--paper); }
 .next small { font-size: 15px; color: var(--ink-2); transition: color .18s .1s; }

@@ -51,6 +51,7 @@ const guideContent = {
 
 const I18N = {
   ko: {
+    coffee: "커피 한 잔 사 주기",
     chartEmpty: "ZIP을 올리면 여기에 비율이 나와요.",
     title: "인스타 팔로우 추적",
     ads: "( 광고 영역 )",
@@ -136,6 +137,7 @@ const I18N = {
       "아이디를 누르면 작은 창 하나에서 차례로 열려요. 로그인 상태에서 '페이지를 찾을 수 없음'인데 시크릿 창에서는 프로필이 보인다면 상대가 나를 차단한 거예요. 시크릿 창에서도 안 보이면 비활성화·탈퇴·아이디 변경이에요.",
   },
   en: {
+    coffee: "Buy me a coffee (KakaoPay)",
     chartEmpty: "Upload your ZIP to see the ratios here.",
     title: "Instagram Follow Tracker",
     ads: "( Ads Area )",
@@ -222,6 +224,7 @@ const I18N = {
       "Clicking an ID opens it in one small window. If a profile shows 'Page not found' while logged in but appears in a private window, that account blocked you. If it's missing in a private window too, it was deactivated, deleted, or renamed.",
   },
   ja: {
+    coffee: "コーヒーをおごる (KakaoPay)",
     chartEmpty: "ZIPをアップロードすると、ここに比率が表示されます。",
     title: "インスタフォロー追跡",
     ads: "（広告エリア）",
@@ -308,6 +311,7 @@ const I18N = {
       "IDをクリックすると小さなウィンドウ1つで順に開きます。ログイン中は「ページが見つかりません」なのにシークレットウィンドウでは表示される場合、相手にブロックされています。シークレットでも表示されなければ無効化・退会・ID変更です。",
   },
   zh: {
+    coffee: "请我喝杯咖啡 (KakaoPay)",
     chartEmpty: "上传 ZIP 后，这里会显示比例。",
     title: "Instagram 粉丝追踪",
     ads: "（广告位）",

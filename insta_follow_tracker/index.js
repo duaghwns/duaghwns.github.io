@@ -69,6 +69,7 @@ function setLang(lang) {
 
 function renderAllI18n() {
   document.getElementById("mainTitle").innerText = getText("title");
+  document.getElementById("coffeeText").textContent = getText("coffee");
   renderGuide();
   document.documentElement.lang = currentLang;
   renderDrop("pastDrop", "drop_past");
@@ -609,11 +610,6 @@ function updateChart(data) {
 }
 
 // ---------- 기타 ----------
-
-document.querySelector("#bank").addEventListener("click", (e) => {
-  e.preventDefault();
-  navigator.clipboard.writeText("토스뱅크 1000-0355-6332").then(() => alert("계좌가 복사되었습니다"));
-});
 
 // 브라우저 언어로 초기 언어 설정
 (function () {

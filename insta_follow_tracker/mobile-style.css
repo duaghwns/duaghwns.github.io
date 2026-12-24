@@ -35,6 +35,12 @@
   .madeby {
     margin-left: 0;
   }
+  #bank {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+  }
   .lang-toggle {
     top: 16px;
     right: 16px;

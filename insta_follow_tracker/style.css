@@ -38,20 +38,21 @@ h1 {
 }
 .bank {
   display: block;
-  font-size: 0.78em;
+  font-size: 0.86em;
   font-weight: 400;
   color: #8a8a8a;
   margin-left: 5px;
 }
-#bank{
-  cursor: pointer;
-  color: inherit;      /* 부모 요소의 색상 상속 (혹은 원하는 색상으로 변경) */
-  text-decoration: none; /* 밑줄 제거 */
-  transition:0.3s;
+#bank {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s;
 }
-#bank:hover{
-  color: black;
-  
+#bank #coffeeText {
+  text-decoration: underline dotted;
+}
+#bank:hover {
+  color: #2d2d2d;
 }
 .madeby {
   font-size: 0.86em;

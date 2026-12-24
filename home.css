@@ -191,6 +191,7 @@ html:not(.gl) .hero { height: auto; background: var(--paper); }
 .about-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 16px; }
 
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 14px var(--pad) calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); font-size: 14px; color: var(--ink-2); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 800px) {
