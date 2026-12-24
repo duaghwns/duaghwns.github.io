@@ -377,5 +377,19 @@
     }));
   }
   refreshReleases();
+  /* ---------- 앱스토어 앱: 지금 받을 수 있는 버전으로 바꾼다 ---------- */
+  $$('[data-appstore]').forEach(async v => {
+    const id = v.dataset.appstore, key = 'hojoon-appstore-' + id; let ver = null;
+    try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.cachedAt < 21600000) ver = c.version; } catch {}
+    if (!ver) {
+      try {
+        const r = await fetch(`https://itunes.apple.com/lookup?id=${id}&country=kr`, { cache: 'no-store' }); if (!r.ok) return;
+        ver = (await r.json()).results?.[0]?.version; if (!/^\d+(\.\d+)*$/.test(ver)) return;
+        try { localStorage.setItem(key, JSON.stringify({ cachedAt: Date.now(), version: ver })); } catch {}
+      } catch { return; }
+    }
+    if (('v' + ver).localeCompare(v.textContent, 'en', { numeric: true }) > 0) v.textContent = 'v' + ver; // 앱스토어 응답이 늦어 옛 번호가 오면 그대로 둔다
+  });
+
   $('#copyright-year').textContent = new Date().getFullYear();
 })();
