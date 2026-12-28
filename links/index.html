@@ -30,15 +30,15 @@
 .lk .sub { margin-top: 2px; font-size: 14px; color: var(--ink-2); }
 .lk ul { margin-top: 12px; border-top: 1px solid var(--ink); }
 .row { position: relative; display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
-.row canvas { flex: none; width: 72px; height: 72px; background: var(--ink); }
+.row canvas, .row img { flex: none; width: 72px; height: 72px; background: var(--ink); }
 .row .tx { flex: 1; min-width: 0; }
 .row b { display: block; font-weight: 600; font-size: 18px; line-height: 1.35; letter-spacing: -.02em; }
 .row .tx span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .row small { flex: none; font-size: 13px; color: var(--ink-2); }
-.row canvas { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.row:active canvas { transform: scale(.94); }
+.row canvas, .row img { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.row:active canvas, .row:active img { transform: scale(.94); }
 .row:active b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-@media (hover: hover) { .row:hover canvas { transform: scale(1.06); } .row:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
+@media (hover: hover) { .row:hover canvas, .row:hover img { transform: scale(1.06); } .row:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 14px; }
 .shots img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .lk .ph .more { margin-top: 4px; }
@@ -63,6 +63,12 @@
     <p class="who">사진을 찍고, 일상에 필요한 도구를 만듭니다.</p>
   </header>
   <div>
+    <section aria-labelledby="gp">
+      <h2 id="gp">사진 촬영</h2>
+      <ul>
+        <li><a class="row" href="/photography/price/"><img src="/links/shoot.webp?v=5" alt="" width="432" height="432"><span class="tx"><b>촬영 가격·문의</b><span>웨딩스냅, 실내, 본식 서브스냅</span></span><small>30만 원부터</small></a></li>
+      </ul>
+    </section>
     <section aria-labelledby="g0">
       <h2 id="g0">iPhone 앱</h2>
       <ul>
