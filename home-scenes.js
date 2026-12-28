@@ -151,7 +151,7 @@ window.HomeScenes = (() => {
         if (a < .5) { g.fillStyle = '#3d5a3f'; g.fillRect(gx, gy + p, p * 3, p); g.fillRect(gx + p, gy, p, p); } else if (a < .72) { g.fillStyle = '#39443d'; g.fillRect(gx, gy, p, p); }
       }
       // 자리는 모두 도트 칸(p) 단위. 처음에는 9초를 미리 돌려 이미 싸우는 중인 들판에서 시작한다
-      const W = w / p, H = h / p, max = Math.round(clamp(W * H / 1150, 10, 26)), walk = { slime: 10, ghost: 12, golem: 8, bat: 17 }, kinds = ['slime', 'ghost', 'slime', 'golem', 'bat', 'ghost'];
+      const W = w / p, H = h / p, max = Math.round(clamp(W * H / 1150, 5, 26)), walk = { slime: 10, ghost: 12, golem: 8, bat: 17 }, kinds = ['slime', 'ghost', 'slime', 'golem', 'bat', 'ghost'];
       const s = m.field || (m.field = { x: W / 2, y: H / 2, at: t, clock: 0, seed: 7, n: 0, wait: 0, cast: 0, mobs: [], balls: [], blasts: [], gems: [], fresh: true });
       const any = (a = 0, b = 1) => { s.seed = (s.seed * 16807) % 2147483647; return a + (b - a) * s.seed / 2147483647; };
       const step = dt => {
