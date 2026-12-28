@@ -53,6 +53,7 @@
     return ok ? Promise.resolve() : navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
   };
   $('send').addEventListener('click', () => {
+    window.countEvent?.('dm_open'); // 몇 번 눌렀는지만 센다. 적은 내용은 보내지 않는다
     copy(letter.value).then(() => { copied.textContent = '복사했어요. DM 창에 붙여 넣어 주세요.'; }, () => { copied.textContent = '복사가 안 됐어요. 위 내용을 직접 복사해서 보내주세요.'; });
   });
 

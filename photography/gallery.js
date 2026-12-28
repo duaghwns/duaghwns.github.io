@@ -91,7 +91,7 @@
     const k = mod(target), url = new URL(location.href), q = url.searchParams, before = url.search;
     if (album === 'selected') q.delete('album'); else q.set('album', album);
     if (k || q.has('frame')) q.set('frame', String(k + 1));
-    if (url.search !== before) history.replaceState(null, '', url);
+    if (url.search !== before) History.prototype.replaceState.call(history, null, '', url); // 방문자 집계가 사진 한 장을 한 번의 방문으로 세지 않게 한다
     sharp(target); sharp(target + 1);
   }
 
