@@ -46,4 +46,19 @@ main{padding:0 0 18px}
 @media(max-width:900px){.gallery-header{height:84px}}
 @media(max-width:550px){.gallery-header{height:76px}.gallery-kicker{margin-bottom:16px}.gallery-footer{min-height:0;padding-bottom:18px}.index-button{font-size:13px;padding:8px 16px}}
 @media(max-height:520px){.gallery-header{height:56px}.gallery-kicker{display:none}.gallery-caption{margin-top:14px}.progress{margin-top:12px}.stage{min-height:180px}.gallery-center{flex-direction:row}.gallery-footer{padding-bottom:10px}}
+/* 장르별 앨범 */
+.albums{position:relative;display:flex;gap:clamp(18px,2.4vw,36px);width:max-content;max-width:100%;margin:0 auto 16px;overflow-x:auto;scrollbar-width:none}
+.albums::-webkit-scrollbar{display:none}
+.albums button{flex:none;display:inline-flex;align-items:baseline;gap:6px;min-height:44px;padding:11px 0 0;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;color:#96968c;transition:color .25s}
+.albums button:hover,.albums button[aria-pressed=true]{color:#f2f2f0}
+.albums i{font:normal 12px/1 Consolas,Menlo,monospace;color:#85857b}
+.albums button:focus-visible{outline-offset:-2px}
+.albums-line{position:absolute;left:0;bottom:4px;width:100px;height:1px;background:#f2f2f0;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.peek{position:fixed;left:0;top:0;z-index:30;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.peek img{position:absolute;left:0;top:0;height:150px;width:auto;max-width:none;box-shadow:0 14px 34px #000a;opacity:0;transform:translate(-50%,-14px) scale(.8);transition:transform .4s cubic-bezier(.2,.9,.2,1.1),opacity .2s}
+.peek.on img{opacity:1;transform:translate(-50%,0)}
+.peek.on img:nth-child(1){transform:translate(calc(-50% - 62px),12px) rotate(-9deg)}
+.peek.on img:nth-child(2){transform:translate(calc(-50% + 62px),12px) rotate(8deg)}
+@media(max-width:700px){.albums{gap:22px;padding:0 22px;margin-bottom:10px}}
+@media(max-height:520px){.albums{margin-bottom:4px}.peek img{height:110px}}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{transition:none!important;animation:none!important}}
