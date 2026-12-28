@@ -31,6 +31,34 @@ window.HomeScenes = (() => {
     g.drawImage(img, sx, sy, sw, sh, x, y, w, h);
   };
 
+  /* 스펠워드의 도트 그림. 게임에 쓰는 격자(Art/PixelArt.swift)를 그대로 옮겼다. 한 칸을 1px로 그려 두고 정수 배로 키운다 */
+  const PIXELS = {
+    mage: [{ O: '#1b1727', S: '#ffd2ad', s: '#e0a080', E: '#2b2140', k: '#3a2e4a', H: '#4148c4', h: '#2a2d80', A: '#ffd94a', B: '#ffd94a', R: '#5864e8', r: '#3a40a8', P: '#ffe680', W: '#9a6a3c' }, '......OO....../.....OAAO...../.....OHHO...../....OHHHhO..../...OHHHHHhO.../..OHHHHHHHhO../.OBBBBBBBBBBO./OhhhhhhhhhhhhO/.OOSSSSSSSSOO./..OSSESSESSOPP/..OSSESSESSOPP/..OsSSSSSSsO.W/..ORRRBBRRRO.W/.ORRRRBBRRRROW/.OrRRRRRRRRrOW/..OOkO..OkOO.W', '......OO....../.....OAAO...../.....OHHO...../....OHHHhO..../...OHHHHHhO.../..OHHHHHHHhO../.OBBBBBBBBBBO./OhhhhhhhhhhhhO/.OOSSSSSSSSOO./..OSSESSESSO.W/..OSSESSESSOPP/..OsSSSSSSsOPP/..ORRRBBRRRO.W/.ORRRRBBRRRROW/.OrRRRRRRRRrOW/..OkOO..OOkO.W'],
+    slime: [{ O: '#1b1727', G: '#5ccf5c', g: '#3a9a45', w: '#c8ffc0', E: '#1b1727' }, '............/....OOOO..../..OOGGGGOO../.OGGgwGGGGO./.OGwGGGGGGO./OGGGEGGEGGGO/OGGGEGGEGGGO/OGGGGGGGGGGO/OgGGGGGGGGgO/.OOOOOOOOOO.', '............/............/....OOOO..../.OOGGwGGGOO./OGGwGGGGGGGO/OGGGEGGEGGGO/OGGGEGGEGGGO/OGGGGGGGGGGO/OgGGGGGGGGgO/.OOOOOOOOOO.'],
+    ghost: [{ O: '#2a2a48c8', L: '#e0e8ffd7', l: '#a8b4ddc8', D: '#1e1e3a' }, '....OOOO..../..OOLLLLOO../.OLLLLLLLLO./OLLDDLLDDLLO/OLLDDLLDDLLO/OLLLLLLLLLLO/OLLLLDDLLLLO/OLLLLLLLLLlO/OlLLLLLLLLlO/OlLLLLLLLLlO/OlLlLLlLLlLO/OlO.OlO.OlO./.O...O...O..', '....OOOO..../..OOLLLLOO../.OLLLLLLLLO./OLLDDLLDDLLO/OLLDDLLDDLLO/OLLLLLLLLLLO/OLLLLDDLLLLO/OLLLLLLLLLlO/OlLLLLLLLLlO/OlLLLLLLLLlO/OlLlLLlLLlLO/.OlO.OlO.OlO/..O...O...O.'],
+    golem: [{ O: '#1b1727', N: '#8a8a99', n: '#5d5d6e', m: '#b4b4c4', F: '#ff9a2e' }, '...OOOOOOOO.../..OmmNNNNNNO../.OmNNNNNNNNnO./.ONNFFNNFFNnO./.ONNNNNNNNNnO./.ONNnNNNNNNnO./OOnnnnnnnnnnOO/ONNONNNNNNONNO/ONNONNnNNNONNO/OnnONNNNNnOnnO/.OO.ONNNNO.OO./....ONnnNO..../...ONNOONNO.../...OOO..OOO...', '...OOOOOOOO.../..OmmNNNNNNO../.OmNNNNNNNNnO./.ONNFFNNFFNnO./.ONNNNNNNNNnO./.ONNnNNNNNNnO./OOnnnnnnnnnnOO/ONNONNNNNNONNO/ONNONNnNNNONNO/OnnONNNNNnOnnO/.OO.ONNNNO.OO./....ONnnNO..../..ONNO..ONNO../..OOO....OOO..'],
+    bat: [{ O: '#1b1727', V: '#4a2a6e', U: '#8a52be', Y: '#ff4040' }, 'O............O/VO..........OV/VVO..OUUO..OVV/VVVOOUUUUOOVVV/.VVVUYUUYUVVV./..VVUUUUUUVV../....OUUUUO..../.....O..O...../..............', '............../............../.....OUUO...../...OOUUUUOO.../.VVVUYUUYUVVV./VVVVUUUUUUVVVV/VVO.OUUUUO.OVV/VO...O..O...OV/O............O'],
+    fire: [{ O: '#1b1727', f: '#ff5a1aaa', F: '#ff8a2a', Y: '#ffd04a', W: '#fff4c0' }, '..fffff../.fFFFFFf./fFFYYYFFf/fFYYWYYFf/fFYWWWYFf/fFYYWYYFf/fFFYYYFFf/.fFFFFFf./..fffff..'],
+    gem: [{ O: '#1b1727', C: '#7cff6a', c: '#2fa83a', w: '#ffffff' }, '..O../.OCO./OCwCO/OCCcO/OCccO/.OcO./..O..']
+  };
+  const pixels = {}, pixel = (name, frame = 0) => {
+    const key = name + frame; if (pixels[key]) return pixels[key];
+    const [colors, ...frames] = PIXELS[name], rows = frames[frame % frames.length].split('/'), c = document.createElement('canvas'), q = c.getContext('2d');
+    c.width = rows[0].length; c.height = rows.length;
+    rows.forEach((row, y) => [...row].forEach((v, x) => { if (v !== '.') { q.fillStyle = colors[v]; q.fillRect(x, y, 1, 1); } }));
+    return pixels[key] = c;
+  };
+  // 화염구가 터지는 그림 6장: 가운데가 밝고, 커지면서 가장자리부터 식는다
+  const blast = f => {
+    const key = 'blast' + f; if (pixels[key]) return pixels[key];
+    const c = document.createElement('canvas'), q = c.getContext('2d'), r = [5, 9, 12, 14, 15, 15][f], hole = [0, 0, 0, 5, 9, 12][f]; c.width = c.height = 32;
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+      const v = Math.sin(x * 12.9 + y * 78.2 + f) * 43758.5, n = v - Math.floor(v), d = Math.hypot(x - 15.5, y - 15.5) + n * 2.2; if (d > r || d < hole) continue;
+      const k = d / r + n * .16 + f * .05; q.fillStyle = k < .34 ? '#fff4c0' : k < .56 ? '#ffd04a' : k < .8 ? '#ff8a2a' : k < .98 ? '#ff5a1a' : '#5a1a12'; q.fillRect(x, y, 1, 1);
+    }
+    return pixels[key] = c;
+  };
+
   return {
     preload() { photo('11'); photo('38'); },
 
@@ -111,6 +139,59 @@ window.HomeScenes = (() => {
       g.beginPath(); g.moveTo(hx, by + q); g.bezierCurveTo(hx - q * 2.1, by - q * .2, hx - q * .9, by - q * 1.5, hx, by - q * .45); g.bezierCurveTo(hx + q * .9, by - q * 1.5, hx + q * 2.1, by - q * .2, hx, by + q); g.fill();
       round(xx, side > 0, '#e0352f'); g.strokeStyle = side > 0 ? '#fff' : '#e0352f'; g.lineWidth = br * .2; g.lineCap = 'round';
       g.beginPath(); g.moveTo(xx - q * .75, by - q * .75); g.lineTo(xx + q * .75, by + q * .75); g.moveTo(xx + q * .75, by - q * .75); g.lineTo(xx - q * .75, by + q * .75); g.stroke(); g.lineCap = 'butt';
+    },
+
+    // 마법사만 포인터를 따라간다. 마물·불길·보석은 들판에 자리를 두고 저마다 움직인다
+    spellward(g, w, h, t, m) {
+      bg(g, w, h, '#26312a'); g.imageSmoothingEnabled = false;
+      const u = Math.min(w, h), p = Math.max(2, Math.round(u / 145)), rnd = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return v - Math.floor(v); };
+      const cell = p * 19;
+      for (let y = 0; y * cell < h; y++) for (let x = 0; x * cell < w; x++) {
+        const a = rnd(x + 1, y + 7), gx = Math.round((x + rnd(x, y) * .8) * cell), gy = Math.round((y + rnd(y, x + 3) * .8) * cell);
+        if (a < .5) { g.fillStyle = '#3d5a3f'; g.fillRect(gx, gy + p, p * 3, p); g.fillRect(gx + p, gy, p, p); } else if (a < .72) { g.fillStyle = '#39443d'; g.fillRect(gx, gy, p, p); }
+      }
+      // 자리는 모두 도트 칸(p) 단위. 처음에는 9초를 미리 돌려 이미 싸우는 중인 들판에서 시작한다
+      const W = w / p, H = h / p, max = Math.round(clamp(W * H / 1150, 10, 26)), walk = { slime: 10, ghost: 12, golem: 8, bat: 17 }, kinds = ['slime', 'ghost', 'slime', 'golem', 'bat', 'ghost'];
+      const s = m.field || (m.field = { x: W / 2, y: H / 2, at: t, clock: 0, seed: 7, n: 0, wait: 0, cast: 0, mobs: [], balls: [], blasts: [], gems: [], fresh: true });
+      const any = (a = 0, b = 1) => { s.seed = (s.seed * 16807) % 2147483647; return a + (b - a) * s.seed / 2147483647; };
+      const step = dt => {
+        s.clock += dt;
+        const c = s.clock, tx = m.on ? clamp(m.x / p, 8, W - 8) : W / 2 + Math.cos(c * .55) * W * .17, ty = m.on ? clamp(m.y / p, 9, H - 9) : H / 2 + Math.sin(c * .8) * H * .13;
+        const k = 1 - Math.exp(-dt * (m.on ? 7 : 2.4)); s.x += (tx - s.x) * k; s.y += (ty - s.y) * k;
+        if ((s.wait -= dt) <= 0 && s.mobs.length < max) {
+          // 가장자리에서 나와 들판을 곧게 가로질러 반대쪽으로 나간다
+          const e = any(0, 2 * (W + H)), kind = kinds[s.n++ % kinds.length], x = e < W ? e : e < 2 * W ? e - W : e < 2 * W + H ? -9 : W + 9, y = e < W ? -9 : e < 2 * W ? H + 9 : any(0, H), a = Math.atan2(any(.2, .8) * H - y, any(.2, .8) * W - x);
+          s.mobs.push({ kind, x, y, vx: Math.cos(a) * walk[kind], vy: Math.sin(a) * walk[kind], beat: any(0, 9) }); s.wait = 3.4 / max;
+        }
+        for (const o of s.mobs) { o.x += o.vx * dt; o.y += o.vy * dt; if (!o.gone && Math.hypot(o.x - s.x, o.y - s.y) < 11) o.gone = o.hit = true; }
+        if ((s.cast -= dt) <= 0) {
+          let to = null, near = Math.max(58, Math.min(W, H) * .46);
+          for (const o of s.mobs) { const d = Math.hypot(o.x - s.x, o.y - s.y); if (!o.aim && !o.gone && d < near && o.x > 2 && o.x < W - 2 && o.y > 2 && o.y < H - 2) { near = d; to = o; } }
+          if (to) { const a = Math.atan2(to.y - s.y, to.x - s.x), r = Math.min(10, near * .6); to.aim = true; s.balls.push({ to, x: s.x + Math.cos(a) * r, y: s.y + Math.sin(a) * r, ux: 0, uy: 0, run: 0 }); s.cast = 3 / max; }
+        }
+        for (const b of s.balls) {
+          const dx = b.to.x - b.x, dy = b.to.y - b.y, d = Math.hypot(dx, dy), go = 78 * dt; if (d <= go + 2 || b.to.hit) { b.end = true; b.to.gone = b.to.hit = true; } else { b.ux = dx / d; b.uy = dy / d; b.run += go; b.x += b.ux * go; b.y += b.uy * go; }
+        }
+        for (const o of s.mobs) if (o.hit) { s.blasts.push({ x: o.x, y: o.y, k: 0 }); s.gems.push({ x: o.x, y: o.y, k: 0, v: 0 }); }
+        for (const b of s.blasts) b.k += dt / .6;
+        for (const o of s.gems) {
+          o.k += dt; const dx = s.x - o.x, dy = s.y + 2 - o.y, d = Math.hypot(dx, dy); // 보석은 떨어진 자리에 있다가, 마법사가 가까이 오면 주워진다
+          if (o.k > .45 && (o.v || d < 17)) { o.v = Math.min(150, o.v + 260 * dt); const go = o.v * dt; if (d <= go + 3) o.end = true; else { o.x += dx / d * go; o.y += dy / d * go; } } else if (o.k > 3.6) o.end = true;
+        }
+        s.mobs = s.mobs.filter(o => !o.gone && o.x > -14 && o.x < W + 14 && o.y > -14 && o.y < H + 14); s.balls = s.balls.filter(b => !b.end); s.blasts = s.blasts.filter(b => b.k < 1); s.gems = s.gems.filter(o => !o.end);
+      };
+      if (s.fresh) { s.fresh = false; for (let i = 0; i < 270; i++) step(1 / 30); }
+      // 한 프레임에 두 번 그려도 한 번만 움직이고, 화면 밖에 있다 돌아오면 멈춘 곳에서 이어 간다
+      const gap = t - s.at; s.at = t; if (gap > 0) { const dt = Math.min(gap, .1), n = Math.ceil(dt / .034); for (let i = 0; i < n; i++) step(dt / n); }
+      const put = (c, x, y) => g.drawImage(c, Math.round(x * p - c.width * p / 2), Math.round(y * p - c.height * p / 2), c.width * p, c.height * p);
+      const box = (x, y, n, color) => { g.fillStyle = color; g.fillRect(Math.round((x - n / 2) * p), Math.round((y - n / 2) * p), n * p, n * p); };
+      const stand = (c, x, y) => { g.fillStyle = '#00000038'; g.fillRect(Math.round((x - c.width * .36) * p), Math.round((y + c.height / 2 - 1) * p), Math.round(c.width * .72 * p), p * 2); put(c, x, y); };
+      for (let i = 0; i < 40; i++) { const a = i / 40 * TAU + s.clock * .35; box(s.x + Math.cos(a) * 17, s.y + 2 + Math.sin(a) * 17, 1, i % 5 ? '#f3c86266' : '#ffe9a8'); }
+      for (const o of s.gems) if (o.v || o.k < 2.8 || o.k * 8 % 2 < 1.2) put(pixel('gem'), o.x, o.y - Math.sin(clamp(o.k / .4) * Math.PI) * 5);
+      for (const o of [...s.mobs].sort((a, b) => a.y - b.y)) stand(pixel(o.kind, Math.floor(s.clock * (o.kind === 'bat' ? 7 : 3.4) + o.beat) % 2), o.x, o.y);
+      for (const b of s.blasts) put(blast(Math.min(5, Math.floor(b.k * 6))), b.x, b.y);
+      stand(pixel('mage', Math.floor(s.clock * 4) % 2), s.x, s.y);
+      for (const b of s.balls) { for (const [d, n, c] of [[12, 1, '#ff5a1a'], [9, 2, '#ff8a2a'], [6, 3, '#ffd04a']]) if (b.run > d - 4) box(b.x - b.ux * d, b.y - b.uy * d, n, c); put(pixel('fire'), b.x, b.y); }
     },
 
     // 트랙패드 모서리를 누르면 창이 그 자리로 간다
