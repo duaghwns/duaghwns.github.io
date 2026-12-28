@@ -19,9 +19,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap">
 <link rel="preload" as="font" type="font/woff2" href="/assets/home/name.woff2" crossorigin>
 <script src="/motion.js"></script>
+<script>if (window.WebGL2RenderingContext) document.documentElement.classList.add('gl'); // 큰 이름이 그려지기 전에 임시 이름이 작게 보이지 않게 미리 정한다</script>
 <link rel="stylesheet" href="/home.css">
 <script defer src="/home-scenes.js"></script>
-<script defer src="/home.js"></script>
+<script defer src="/home.js" onerror="document.documentElement.classList.remove('gl')"></script>
 <script defer src="/coffee.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7368916815606494" crossorigin="anonymous"></script>
 </head>

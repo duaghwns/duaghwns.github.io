@@ -178,12 +178,12 @@
       heroCopy.style.opacity = 1 - smooth(.06, .3, p); heroCopy.style.visibility = p > .3 ? 'hidden' : '';
     }
     cv.addEventListener('webglcontextlost', () => { tasks.delete(frame); root.classList.remove('gl'); });
-    root.classList.add('gl');
+    root.classList.add('gl', 'gl-on');
     document.fonts.addEventListener('loadingdone', () => { name = null; if (still) frame(0, 1); }); // 글꼴이 늦게 와도 이름을 다시 그린다
-    if (still) { frame(0, 1); addEventListener('resize', () => frame(0, 1)); } else whileVisible(hero, frame);
+    if (still) { frame(0, 1); addEventListener('resize', () => frame(0, 1)); } else { frame(performance.now() / 1000, 0); whileVisible(hero, frame); } // 첫 장을 바로 그려 빈 캔버스가 까맣게 비치지 않게 한다
     return true;
   }
-  document.fonts.load('200px "Gasoek Name"', '염호준').catch(() => {}).then(() => { try { startHero(); } catch (e) { root.classList.remove('gl'); console.warn(e); } });
+  document.fonts.load('200px "Gasoek Name"', '염호준').catch(() => {}).then(() => { try { if (!startHero()) root.classList.remove('gl'); } catch (e) { root.classList.remove('gl'); console.warn(e); } });
 
   /* ---------- 문장: 읽는 만큼 진해진다 ---------- */
   const say = $('[data-words]');
