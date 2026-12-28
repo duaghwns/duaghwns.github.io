@@ -59,6 +59,11 @@ main{padding:0 0 18px}
 .peek.on img{opacity:1;transform:translate(-50%,0)}
 .peek.on img:nth-child(1){transform:translate(calc(-50% - 62px),12px) rotate(-9deg)}
 .peek.on img:nth-child(2){transform:translate(calc(-50% + 62px),12px) rotate(8deg)}
+.price-link{margin-left:18px;padding:12px 0;font:500 14px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#f2f2f0;border-bottom:0;text-decoration:underline;text-decoration-color:#6b6b63;text-underline-offset:6px;white-space:nowrap}
+.price-link:hover{text-decoration-color:#f2f2f0}
+.price-link[hidden]{display:none}
+@media(max-width:550px){.gallery-header nav{gap:16px}.price-link{margin-left:12px}}
+@media(max-width:350px){.gallery-header{margin:0 16px}.gallery-header nav{gap:11px}}
 @media(max-width:700px){.albums{gap:22px;padding:0 22px;margin-bottom:10px}}
 @media(max-height:520px){.albums{margin-bottom:4px}.peek img{height:110px}}
 @media(prefers-reduced-motion:reduce){html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{transition:none!important;animation:none!important}}

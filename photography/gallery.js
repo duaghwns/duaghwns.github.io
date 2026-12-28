@@ -235,7 +235,7 @@
     album = id; frames = sets[id]; TOTAL = frames.length; target = pos = at; speed = waited = 0; shown = null; resting = false; for (const s of slides) s.at = null;
     const name = id === 'selected' ? 'Selected photographs' : tabOf(id).dataset.name, sum = document.createElement('span'); sum.textContent = TOTAL;
     $('counter-total').textContent = `/ ${TOTAL}`; $('index-total').textContent = TOTAL; $('index-title').replaceChildren(name + ' ', sum);
-    $('caption-label').textContent = id === 'selected' ? 'Looking, quietly.' : name + '.'; document.title = `${id === 'selected' ? 'Photography' : name} — Yeom Hojoon`; fillIndex();
+    $('caption-label').textContent = id === 'selected' ? 'Looking, quietly.' : name + '.'; $('price-link').hidden = id !== 'wedding'; document.title = `${id === 'selected' ? 'Photography' : name} — Yeom Hojoon`; fillIndex();
   };
   const fold = (out, time) => new Promise(done => { deal = { out, k: 0, time, done }; wake(); });
   const warm = set => Promise.race([Promise.all([0, 1, -1, 2, -2].map(i => { const im = new Image(); im.src = set.at(i).src; return im.decode().catch(() => {}); })), new Promise(r => setTimeout(r, 2500))]);
