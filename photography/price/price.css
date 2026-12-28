@@ -82,8 +82,8 @@ dt{font-weight:600;color:var(--strong)}dd{margin-top:4px;color:var(--soft)}
 .steps li::before{content:counter(s);display:block;margin-bottom:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .steps b{display:block;color:var(--strong);font-size:18px;font-weight:600}
 .steps li span{display:block;margin-top:5px;color:var(--soft)}
-.rules{margin-top:54px;max-width:44em}
-h3{font-size:18px}.rules p{margin-top:6px;color:var(--soft)}
+.rules{margin-top:54px;max-width:50em}.rules .extra{margin-top:16px}.rules .extra tbody th{width:46%;padding-right:14px}
+h3{font-size:18px}
 
 /* 문의 */
 .ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,7vw,120px);background:var(--strong);color:#3d3d39;padding:clamp(64px,11vh,130px) max(var(--pad),calc((100vw - 1480px)/2 + var(--pad)))}
