@@ -22,9 +22,9 @@
 </header>
 <main id="main" class="doc" data-tone="paper">
 <h1>SeedLog 개인정보처리방침</h1>
-<p class="meta">시행일 2026년 12월 30일 (이전 시행일 2026년 12월 27일) · 적용 대상: SeedLog(시드로그) iPhone·Android 앱과 SeedLog 서버</p>
+<p class="meta">시행일 2027년 1월 2일 (이전 시행일 2026년 12월 30일) · 적용 대상: SeedLog(시드로그) iPhone·Android 앱과 SeedLog 서버</p>
 
-<div class="summary"><p><strong>요약.</strong> SeedLog의 가계부 기록은 기본으로 <strong>사용자의 기기에만</strong> 저장됩니다. 광고·분석·추적 도구는 쓰지 않습니다. AI 입력, 날씨, 로그인·동기화처럼 사용자가 직접 켠 기능을 쓸 때만 필요한 정보가 SeedLog 서버나 아래에 적은 서비스로 전송됩니다. 이메일 주소와 이름은 서버에 저장하지 않습니다.</p></div>
+<div class="summary"><p><strong>요약.</strong> SeedLog의 가계부 기록은 기본으로 <strong>사용자의 기기에만</strong> 저장됩니다. 광고와 추적 도구는 쓰지 않습니다. AI 입력, 결제 알림·문자로 입력, 외화 환율, 날씨, 로그인·동기화처럼 사용자가 직접 켠 기능을 쓸 때만 필요한 정보가 SeedLog 서버나 아래에 적은 서비스로 전송됩니다. 이메일 주소와 이름은 서버에 저장하지 않습니다.</p></div>
 
 <h2>1. 처리하는 정보</h2>
 <h3>1-1. 사용자가 직접 입력하는 정보 (기기에 저장)</h3>
@@ -33,6 +33,15 @@
 <ul>
 <li><strong>AI 입력</strong> — 사용자가 입력한 문장과 이를 해석하는 데 필요한 카테고리·자산 이름, 오늘 날짜가 SeedLog AI 서버를 거쳐 AI 제공자에게 전송됩니다.</li>
 <li><strong>음성 입력 (선택)</strong> — 마이크 단추를 누른 동안에만 마이크를 켭니다. 말한 내용은 기기의 음성 인식 기능이 글로 바꾸며, 기기 안에서 인식할 수 없으면 소리와 카테고리·자산 이름(잘 알아듣게 하기 위한 힌트)이 iPhone은 Apple, Android는 휴대폰의 음성 인식 서비스(대부분 Google)로 전송될 수 있습니다. SeedLog와 SeedLog 서버는 소리를 받거나 저장하지 않으며, 글로 바뀐 문장은 위의 AI 입력과 똑같이 처리합니다. 마이크 권한은 기기 설정에서 언제든 끌 수 있습니다.</li>
+<li><strong>캡처 사진으로 입력 (선택)</strong> — 사용자가 고른 사진의 글자는 기기 안에서 읽습니다. 사진은 기기 밖으로 보내지 않고, 읽은 글만 위의 AI 입력과 똑같이 전송됩니다. 글에는 사진에 보이는 상호, 금액, 날짜, 잔액 등이 들어 있을 수 있습니다. Android에서는 글자를 읽는 Google ML Kit이 진단을 위해 기기 모델·OS·앱 버전, 설치별 임의 식별자, 성능·오류 정보를 Google에 보낼 수 있으며, 사진이나 읽은 글은 보내지 않습니다.</li>
+<li><strong>결제 알림·문자로 입력 (선택, 기본 꺼짐)</strong>
+<ul>
+<li>Android: 앱의 안내에 동의하고 휴대폰 설정에서 “알림 접근”을 허용한 경우에만, 사용자가 고른 카드·은행·페이 등의 앱이 보낸 알림을 읽습니다. 앱을 닫아 두었을 때도 읽습니다. 문자와 메신저 앱의 알림은 읽지 않습니다.</li>
+<li>iPhone: 사용자가 단축어 앱에서 직접 만든 자동화가 넘겨준 문자만 받습니다. 다른 문자나 알림은 읽을 수 없습니다.</li>
+<li>결제 알림인지는 기기 안에서 판단하고, 결제와 관계없는 알림·문자는 저장하지도 보내지도 않습니다. 결제 알림·문자는 기기에만 모아 두며 기기 백업에도 넣지 않습니다. 저장하거나 닫으면 지우고, 그대로 두어도 30일이 지나면 지웁니다.</li>
+<li>가계부 내역으로 바꿀 때 그 글과 보낸 곳(앱 또는 카드사·은행 이름), 받은 시각이 위의 AI 입력과 똑같이 전송됩니다. 글에는 상호, 금액, 카드 이름, 잔액, 일부를 가린 이름 등이 들어 있을 수 있습니다.</li>
+<li>앱 설정이나 휴대폰의 알림 접근 설정(Android), 단축어 앱(iPhone)에서 언제든 끌 수 있습니다.</li>
+</ul></li>
 <li><strong>AI 월간 리포트</strong> — 앱이 계산한 그달의 합계·카테고리별 금액 같은 숫자 요약이 같은 경로로 전송됩니다. 개별 내역 전체를 보내지 않습니다.</li>
 <li>SeedLog AI 서버는 요청 내용과 AI 응답을 저장하지 않습니다.</li>
 <li><strong>설치 ID와 사용량</strong> — 무료 체험과 사용 한도를 지키기 위해 앱이 만든 임의의 설치 ID(개인을 알 수 없는 무작위 값), 구독 확인 정보(App Store 거래 서명 또는 Google Play 구매 토큰), 접속 IP 주소를 함께 처리합니다. 서버에는 날짜별·월별 사용 횟수만 남고, 이 기록은 최대 40일 안에 자동으로 삭제됩니다.</li>
@@ -40,7 +49,7 @@
 <h3>1-3. 위치 (달력 날씨를 켠 경우)</h3>
 <p>달력에 날씨를 표시하는 기능을 켜고 위치 권한을 허용한 경우에만 대략적인 위치를 사용합니다. iPhone은 Apple WeatherKit에 직접, Android는 위치를 약 10km 단위로 반올림해 SeedLog 서버를 거쳐 Apple WeatherKit에 요청합니다. 위치는 저장하지 않으며 날씨 조회 외의 용도로 쓰지 않습니다.</p>
 <h3>1-4. 수집하지 않는 정보</h3>
-<p>SeedLog는 이름, 이메일 주소, 전화번호, 연락처, 사진, 은행·카드 계좌 번호나 비밀번호를 수집하지 않습니다. 금융기관에 접속하지 않으며 광고 식별자(IDFA·광고 ID)를 사용하지 않습니다.</p>
+<p>SeedLog는 이름, 이메일 주소, 전화번호, 연락처, 사진, 은행·카드 계좌 번호나 비밀번호를 요구하거나 서버에 저장하지 않습니다. 사용자가 입력한 문장이나 결제 알림·문자, 캡처에서 읽은 글에 이런 정보가 들어 있으면 1-2의 AI 요청에 함께 전송될 수 있습니다(사진 제외). 금융기관에 접속하지 않으며 광고 식별자(IDFA·광고 ID)를 사용하지 않습니다.</p>
 <h3>1-5. 계정 (선택)</h3>
 <p>SeedLog는 로그인 없이 모든 가계부 기능을 쓸 수 있습니다. 사용자가 직접 “Apple로 로그인” 또는 “Google로 로그인”을 선택한 경우에만 다음 정보를 처리합니다.</p>
 <ul>
@@ -55,11 +64,15 @@
 <li>푸시 알림을 허용한 경우: 기기의 푸시 알림 토큰 (iPhone은 APNs, Android는 Firebase Cloud Messaging)</li>
 </ul>
 <p>로그인할 때 Apple·Google이 보내는 정보에 이메일이 들어 있을 수 있지만 서버는 로그인 확인에만 쓰고 저장하지 않습니다. Apple이 처음 로그인할 때 알려 주는 이름은 사용자의 기기에만 저장됩니다. Google 로그인은 기본 범위(<code>openid</code>, <code>email</code>, <code>profile</code>)만 요청하며, 그 밖의 Google 데이터에는 접근하지 않습니다.</p>
+<h3>1-6. 외화 환율 (외화로 입력한 경우)</h3>
+<p>외화로 입력하면 그날의 환율을 받기 위해 날짜만 SeedLog 서버로 보냅니다. 금액과 내역은 보내지 않습니다.</p>
 
 <h2>2. 이용 목적</h2>
 <ul>
 <li>가계부 기록·계산·리포트 등 앱 기능 제공</li>
 <li>AI 입력 해석과 AI 월간 리포트 작성, 무료 체험·사용 한도 관리와 남용 방지</li>
+<li>결제 알림·문자, 캡처 사진에서 읽은 글로 가계부 내역 만들기</li>
+<li>외화 금액을 원화로 바꾸기</li>
 <li>달력 날씨 표시</li>
 <li>구독(프리미엄) 상태 확인</li>
 <li>계정 로그인과 로그인 상태 유지, 여러 기기에서 같은 가계부 사용(동기화)</li>
@@ -73,7 +86,7 @@
 <li><strong>iCloud (iPhone, 선택)</strong> — iCloud 동기화를 켜면 기록이 사용자 본인의 iCloud 계정(Apple CloudKit 비공개 데이터베이스)에 저장됩니다. 개발자는 이 데이터에 접근할 수 없습니다.</li>
 <li><strong>SeedLog 계정 서버 (선택)</strong> — 1-5의 정보는 SeedLog 계정 서버(Cloudflare Workers·D1)에 계정을 삭제할 때까지 저장되며, 계정을 삭제하면 지체 없이 삭제합니다. 로그인 세션은 마지막 갱신 후 90일이 지나면 자동으로 삭제됩니다.</li>
 <li><strong>함께 쓰는 가계부</strong> — 기록은 그 가계부의 멤버 모두가 볼 수 있습니다. 멤버가 가계부에서 나가도 그 사람이 입력한 기록(한마디와 정산·모으기 기록 포함)은 가계부에 남습니다.</li>
-<li><strong>SeedLog AI 서버</strong> — AI 요청 내용·위치는 저장하지 않으며, 사용 횟수 기록은 최대 40일 안에 삭제됩니다.</li>
+<li><strong>SeedLog AI 서버</strong> — AI 요청 내용(결제 알림·문자와 캡처에서 읽은 글 포함)·위치는 저장하지 않으며, 사용 횟수 기록은 최대 40일 안에 삭제됩니다.</li>
 </ul>
 
 <h2>4. 제3자 제공과 처리 위탁</h2>
@@ -81,24 +94,24 @@
 <table>
 <thead><tr><th>받는 곳</th><th>목적</th><th>항목</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc. (미국)</td><td>SeedLog AI 서버·계정 서버 운영 (처리 위탁)</td><td>1-2의 AI 요청과 설치 ID·IP 주소, 1-3의 반올림한 위치(Android), 1-5의 정보</td></tr>
-<tr><td>OpenRouter, Inc. (미국)와 OpenRouter가 연결하는 AI 모델 제공자</td><td>AI 입력 해석, AI 월간 리포트 작성</td><td>AI 입력 문장, 카테고리·자산 이름, 월간 숫자 요약 (설치 ID·계정 정보는 보내지 않음)</td></tr>
+<tr><td>Cloudflare, Inc. (미국)</td><td>SeedLog AI 서버·계정 서버 운영 (처리 위탁)</td><td>1-2의 AI 요청과 설치 ID·IP 주소, 1-3의 반올림한 위치(Android), 환율을 받을 날짜, 1-5의 정보</td></tr>
+<tr><td>OpenRouter, Inc. (미국)와 OpenRouter가 연결하는 AI 모델 제공자</td><td>AI 입력 해석, AI 월간 리포트 작성</td><td>AI 입력 문장, 결제 알림·문자의 글과 보낸 곳·받은 시각, 캡처에서 읽은 글, 카테고리·자산 이름, 월간 숫자 요약 (설치 ID·계정 정보는 보내지 않음)</td></tr>
 <tr><td>Apple Inc.</td><td>App Store 구독 결제·확인, Apple로 로그인, iCloud 동기화, WeatherKit 날씨, APNs 푸시 알림, 음성 인식(기기에서 인식할 수 없을 때)</td><td>구독 거래 정보, 음성 입력의 소리와 카테고리·자산 이름, Apple 사용자 식별자와 발급 토큰, iCloud 기록, 대략적인 위치, 푸시 토큰과 알림 내용(가계부 이름, 보낸 멤버 별명, 내역 건수, 공동 예산의 카테고리 이름과 80%·100% 단계). 한마디의 내용은 알림에 넣지 않음</td></tr>
-<tr><td>Google LLC</td><td>Google로 로그인 (iPhone·Android) / Google Play 구독 결제·확인, Firebase Cloud Messaging 푸시 알림, 음성 인식(휴대폰의 음성 인식 서비스가 Google이고 기기에서 인식할 수 없을 때) (Android)</td><td>Google 사용자 식별자, 음성 입력의 소리와 카테고리·자산 이름, Play 구매 토큰, 푸시 토큰과 알림 내용(가계부 이름, 보낸 멤버 별명, 내역 건수, 공동 예산의 카테고리 이름과 80%·100% 단계). 한마디의 내용은 알림에 넣지 않음</td></tr>
+<tr><td>Google LLC</td><td>Google로 로그인 (iPhone·Android) / Google Play 구독 결제·확인, Firebase Cloud Messaging 푸시 알림, 음성 인식(휴대폰의 음성 인식 서비스가 Google이고 기기에서 인식할 수 없을 때), ML Kit 글자 인식의 진단 (Android)</td><td>Google 사용자 식별자, ML Kit 진단 정보(기기 모델·OS·앱 버전, 설치별 임의 식별자, 성능·오류 정보), 음성 입력의 소리와 카테고리·자산 이름, Play 구매 토큰, 푸시 토큰과 알림 내용(가계부 이름, 보낸 멤버 별명, 내역 건수, 공동 예산의 카테고리 이름과 80%·100% 단계). 한마디의 내용은 알림에 넣지 않음</td></tr>
 <tr><td>같은 가계부의 다른 멤버</td><td>함께 쓰는 가계부</td><td>별명, 내가 입력한 기록과 한마디·이모지 (사용자가 초대를 받아 직접 공유)</td></tr>
 </tbody>
 </table>
 <h3>개인정보의 국외 이전</h3>
 <p>위 서비스는 국외에서 운영되므로, 해당 기능을 쓰면 정보가 국외로 이전됩니다.</p>
 <ul>
-<li><strong>Cloudflare, Inc.</strong> (미국, <a href="mailto:dpo@cloudflare.com">dpo@cloudflare.com</a>) — 이전 국가: 미국 및 Cloudflare 데이터센터 소재 국가 · 이전 시기·방법: AI·날씨·로그인·동기화 요청 때 네트워크(HTTPS)로 전송 · 보관 기간: 3항과 같음</li>
+<li><strong>Cloudflare, Inc.</strong> (미국, <a href="mailto:dpo@cloudflare.com">dpo@cloudflare.com</a>) — 이전 국가: 미국 및 Cloudflare 데이터센터 소재 국가 · 이전 시기·방법: AI·환율·날씨·로그인·동기화 요청 때 네트워크(HTTPS)로 전송 · 보관 기간: 3항과 같음</li>
 <li><strong>OpenRouter, Inc.</strong> (미국) — AI 요청 때 SeedLog AI 서버를 거쳐 HTTPS로 전송 · SeedLog는 OpenRouter에 데이터를 보관하도록 요청하지 않습니다</li>
 <li><strong>Apple Inc.</strong> (미국)·<strong>Google LLC</strong> (미국) — 각 사의 개인정보처리방침에 따라 처리됩니다</li>
-<li><strong>거부 방법</strong> — AI 기능, 날씨, 로그인을 쓰지 않으면 해당 정보는 이전되지 않으며, 이 기능 없이도 가계부를 쓸 수 있습니다.</li>
+<li><strong>거부 방법</strong> — AI 기능(결제 알림·문자와 캡처 입력 포함), 외화 입력, 날씨, 로그인을 쓰지 않으면 해당 정보는 이전되지 않으며, 이 기능 없이도 가계부를 쓸 수 있습니다.</li>
 </ul>
 
 <h2>5. 광고와 추적</h2>
-<p>SeedLog에는 광고가 없고, 다른 회사의 앱·웹사이트에서 수집한 정보와 결합해 사용자를 추적하지 않습니다. 사용 통계·분석 SDK를 포함하지 않습니다.</p>
+<p>SeedLog에는 광고가 없고, 다른 회사의 앱·웹사이트에서 수집한 정보와 결합해 사용자를 추적하지 않습니다. SeedLog는 사용 통계나 행동 분석을 하지 않습니다. 다만 Android의 글자 인식에 쓰는 Google ML Kit은 1-2에 적은 진단 정보를 Google에 보낼 수 있습니다.</p>
 
 <h2>6. 정보 삭제와 사용자의 권리</h2>
 <ul>
@@ -119,17 +132,20 @@
 
 <h2>9. 방침의 변경</h2>
 <p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 게시합니다. 처리하는 정보가 늘어나는 경우에는 앱 업데이트 안내와 함께 알립니다.</p>
-<ul><li>2026년 12월 30일 — iPhone 앱에서도 Google로 로그인할 수 있게 되어 관련 문구 수정 (iPhone 앱 1.6.0부터)</li><li>2026년 12월 27일 — 음성 입력과 마이크 사용 내용 추가 (iPhone 앱 1.5.0, Android 앱 1.3.0부터)</li><li>2026년 12월 25일 — 함께 쓰는 가계부의 쓴 사람, 한마디·이모지, 정산, 함께 모으기 기록과 공동 예산 알림 내용 추가 (iPhone 앱 1.3.0부터)</li><li>2026년 12월 24일 — 초대 코드 유효 시간을 48시간에서 30분으로 수정</li><li>2026년 12월 22일 — 계정(Apple·Google 로그인), 계정 동기화, 함께 쓰는 가계부, 푸시 알림, Android 앱, AI 서버·설치 ID, Android 날씨 내용 추가</li><li>2025년 2월 27일 — 최초 시행</li></ul>
+<ul><li>2027년 1월 2일 — 결제 알림·문자로 입력, 캡처 사진으로 입력, 외화 환율, Google ML Kit 내용 추가 (iPhone·Android 앱 1.7.0부터)</li><li>2026년 12월 30일 — iPhone 앱에서도 Google로 로그인할 수 있게 되어 관련 문구 수정 (iPhone 앱 1.6.0부터)</li><li>2026년 12월 27일 — 음성 입력과 마이크 사용 내용 추가 (iPhone 앱 1.5.0, Android 앱 1.3.0부터)</li><li>2026년 12월 25일 — 함께 쓰는 가계부의 쓴 사람, 한마디·이모지, 정산, 함께 모으기 기록과 공동 예산 알림 내용 추가 (iPhone 앱 1.3.0부터)</li><li>2026년 12월 24일 — 초대 코드 유효 시간을 48시간에서 30분으로 수정</li><li>2026년 12월 22일 — 계정(Apple·Google 로그인), 계정 동기화, 함께 쓰는 가계부, 푸시 알림, Android 앱, AI 서버·설치 ID, Android 날씨 내용 추가</li><li>2025년 2월 27일 — 최초 시행</li></ul>
 
 <h2>10. 문의 (개인정보 보호책임자)</h2>
 <p>개인정보 보호책임자: 염호준 · 이메일 <a href="mailto:yeomhojoon@gmail.com">yeomhojoon@gmail.com</a><br>개인정보 침해에 대한 신고·상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr)에도 할 수 있습니다.</p>
 
 <section class="en" id="en" lang="en">
 <h2>English summary</h2>
-<p>Effective December 30, 2026. SeedLog stores your ledger <strong>on your device</strong> by default. It has no ads, analytics or tracking. Data leaves your device only when you use a feature that needs it:</p>
+<p>Effective January 2, 2027. SeedLog stores your ledger <strong>on your device</strong> by default. It has no ads or tracking, and does no usage analytics of its own. Data leaves your device only when you use a feature that needs it:</p>
 <ul>
 <li><strong>AI entry and AI monthly reports</strong> — the text you type (or a numeric summary of the month) is sent through SeedLog's AI server (Cloudflare) to OpenRouter and its model providers. Requests are not stored. A random install ID, your subscription proof and IP address are used to enforce the free trial and usage limits; usage counters are deleted within 40 days.</li>
 <li><strong>Voice entry (optional)</strong> — the microphone is on only while you use the microphone button. Your device's speech recognition turns speech into text. If it can't do this on the device, the audio and your category and asset names (as recognition hints) may be sent to Apple (iPhone) or your phone's speech service, usually Google (Android). SeedLog and its servers never receive or store audio. The resulting text is handled like typed AI entry.</li>
+<li><strong>Entry from payment notifications and texts (optional, off by default)</strong> — on Android, only after you agree in the app and turn on notification access, SeedLog reads notifications from the card, bank and payment apps you choose, including while the app is closed. It never reads notifications from texting or messaging apps. On iPhone, it receives only the messages passed on by a Shortcuts automation you create. Payment messages are picked out on the device; everything else is neither stored nor sent. They stay on the device, outside backups, until you save or dismiss them, or for up to 30 days. To turn one into an entry, its text (which may include the merchant, amount, card name, balance or a partly masked name), its sender and the time received are sent like typed AI entry and are not stored on the server.</li>
+<li><strong>Entry from screenshots (optional)</strong> — text is read on the device. The image never leaves the device; only the text is sent, like typed AI entry. On Android, Google ML Kit, which reads the text, may send diagnostics (device model, OS and app version, a per-installation identifier, performance and error data) to Google, but not the image or the text.</li>
+<li><strong>Foreign currency</strong> — only the date is sent to SeedLog's server to get that day's exchange rate.</li>
 <li><strong>Calendar weather</strong> — approximate location is sent to Apple WeatherKit (on Android, rounded to about 10 km and relayed by SeedLog's server). Location is not stored.</li>
 <li><strong>iCloud sync (iPhone)</strong> — your records are stored in your own iCloud private database.</li>
 <li><strong>Account (optional)</strong> — Sign in with Apple or Sign in with Google. SeedLog's server (Cloudflare) stores the account identifier, session expiry (tokens are hashed), subscription status, synced ledger and wishlist records, shared-ledger membership and nicknames, and push tokens. Your email address and name are not stored.</li>
