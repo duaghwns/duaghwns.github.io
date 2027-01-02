@@ -55,7 +55,7 @@
 <ul>
 <li>Apple 또는 Google이 발급하는 사용자 식별자 (Apple은 SeedLog에만 발급하는 고유 번호, Google은 Google 계정 고유 번호)</li>
 <li>로그인 세션의 만료 시각 (세션 토큰은 복원할 수 없는 해시값으로만 저장)</li>
-<li>구독 확인 정보: App Store 구독의 원 거래 번호 또는 Google Play 구독의 주문 번호, 상품, 만료일</li>
+<li>구독 확인 정보: App Store 구독의 원 거래 번호 또는 Google Play 구독의 구매 토큰, 상품, 만료일. 같은 계정으로 로그인한 다른 기기에서도 프리미엄을 쓸 수 있게 하고, 갱신·환불을 Apple·Google에 확인하는 데 씁니다.</li>
 <li>계정 삭제 시 Apple 로그인 연결을 해제하기 위해 Apple이 발급한 토큰</li>
 <li>계정 동기화를 켠 경우: 동기화하는 가계부·위시리스트 기록 (내역, 카테고리, 자산, 예산, 고정비 등)</li>
 <li>함께 쓰는 가계부를 쓰는 경우: 멤버 목록과 역할, 사용자가 정한 별명(최대 20자), 각 내역을 처음 입력한 사용자 식별자, 초대 코드(복원할 수 없는 해시값으로만 저장, 30분 뒤 만료)</li>
@@ -74,7 +74,7 @@
 <li>결제 알림·문자, 캡처 사진에서 읽은 글로 가계부 내역 만들기</li>
 <li>외화 금액을 원화로 바꾸기</li>
 <li>달력 날씨 표시</li>
-<li>구독(프리미엄) 상태 확인</li>
+<li>구독(프리미엄) 상태 확인, 같은 계정의 여러 기기에서 구독 함께 쓰기</li>
 <li>계정 로그인과 로그인 상태 유지, 여러 기기에서 같은 가계부 사용(동기화)</li>
 <li>함께 쓰는 가계부: 초대, 멤버 표시, 내역 작성자 표시, 한마디·정산·함께 모으기, 알림(새 내역, 새 멤버, 한마디·이모지, 공동 예산)</li>
 </ul>
@@ -132,7 +132,7 @@
 
 <h2>9. 방침의 변경</h2>
 <p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 게시합니다. 처리하는 정보가 늘어나는 경우에는 앱 업데이트 안내와 함께 알립니다.</p>
-<ul><li>2027년 1월 2일 — 결제 알림·문자로 입력, 캡처 사진으로 입력, 외화 환율, Google ML Kit 내용 추가 (iPhone·Android 앱 1.7.0부터)</li><li>2026년 12월 30일 — iPhone 앱에서도 Google로 로그인할 수 있게 되어 관련 문구 수정 (iPhone 앱 1.6.0부터)</li><li>2026년 12월 27일 — 음성 입력과 마이크 사용 내용 추가 (iPhone 앱 1.5.0, Android 앱 1.3.0부터)</li><li>2026년 12월 25일 — 함께 쓰는 가계부의 쓴 사람, 한마디·이모지, 정산, 함께 모으기 기록과 공동 예산 알림 내용 추가 (iPhone 앱 1.3.0부터)</li><li>2026년 12월 24일 — 초대 코드 유효 시간을 48시간에서 30분으로 수정</li><li>2026년 12월 22일 — 계정(Apple·Google 로그인), 계정 동기화, 함께 쓰는 가계부, 푸시 알림, Android 앱, AI 서버·설치 ID, Android 날씨 내용 추가</li><li>2025년 2월 27일 — 최초 시행</li></ul>
+<ul><li>2027년 1월 2일 — 결제 알림·문자로 입력, 캡처 사진으로 입력, 외화 환율, Google ML Kit, 한 번 구독하면 여러 기기에서 쓰기 내용 추가 (iPhone·Android 앱 1.7.0부터)</li><li>2026년 12월 30일 — iPhone 앱에서도 Google로 로그인할 수 있게 되어 관련 문구 수정 (iPhone 앱 1.6.0부터)</li><li>2026년 12월 27일 — 음성 입력과 마이크 사용 내용 추가 (iPhone 앱 1.5.0, Android 앱 1.3.0부터)</li><li>2026년 12월 25일 — 함께 쓰는 가계부의 쓴 사람, 한마디·이모지, 정산, 함께 모으기 기록과 공동 예산 알림 내용 추가 (iPhone 앱 1.3.0부터)</li><li>2026년 12월 24일 — 초대 코드 유효 시간을 48시간에서 30분으로 수정</li><li>2026년 12월 22일 — 계정(Apple·Google 로그인), 계정 동기화, 함께 쓰는 가계부, 푸시 알림, Android 앱, AI 서버·설치 ID, Android 날씨 내용 추가</li><li>2025년 2월 27일 — 최초 시행</li></ul>
 
 <h2>10. 문의 (개인정보 보호책임자)</h2>
 <p>개인정보 보호책임자: 염호준 · 이메일 <a href="mailto:yeomhojoon@gmail.com">yeomhojoon@gmail.com</a><br>개인정보 침해에 대한 신고·상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr)에도 할 수 있습니다.</p>
@@ -148,7 +148,7 @@
 <li><strong>Foreign currency</strong> — only the date is sent to SeedLog's server to get that day's exchange rate.</li>
 <li><strong>Calendar weather</strong> — approximate location is sent to Apple WeatherKit (on Android, rounded to about 10 km and relayed by SeedLog's server). Location is not stored.</li>
 <li><strong>iCloud sync (iPhone)</strong> — your records are stored in your own iCloud private database.</li>
-<li><strong>Account (optional)</strong> — Sign in with Apple or Sign in with Google. SeedLog's server (Cloudflare) stores the account identifier, session expiry (tokens are hashed), subscription status, synced ledger and wishlist records, shared-ledger membership and nicknames, and push tokens. Your email address and name are not stored.</li>
+<li><strong>Account (optional)</strong> — Sign in with Apple or Sign in with Google. SeedLog's server (Cloudflare) stores the account identifier, session expiry (tokens are hashed), subscription status (original transaction ID or Google Play purchase token, used to share one subscription across your devices), synced ledger and wishlist records, shared-ledger membership and nicknames, and push tokens. Your email address and name are not stored.</li>
 </ul>
 <p><strong>Google user data.</strong> Google sign-in requests only <code>openid</code>, <code>email</code> and <code>profile</code>. SeedLog keeps only the Google account's unique identifier to recognize your account across devices. It does not access other Google data, does not sell or share Google user data, and does not use it for advertising or to train AI/ML models. <strong>SeedLog's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
 <p><strong>Deleting your account.</strong> In the app, go to Settings → Account → Delete account. This deletes your account data on the server and revokes Sign in with Apple. Shared ledgers you own pass to another member (or are deleted if there is none). Instructions without the app: <a href="https://seedlog-sync-api.seedlog.workers.dev/account/delete">account deletion page</a>. Contact: <a href="mailto:yeomhojoon@gmail.com">yeomhojoon@gmail.com</a>.</p>
